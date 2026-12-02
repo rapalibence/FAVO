@@ -1,0 +1,12 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="g-csillag-1" x1="100" y1="22" x2="100" y2="178" gradientUnits="userSpaceOnUse"><stop stop-color="#9C82FF"/><stop offset="1" stop-color="#4B39D6"/></linearGradient>
+<linearGradient id="g-csillag-1-v" x1="70" y1="100" x2="132" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#0071BC"/><stop offset="0.9" stop-color="#1EBEF0"/></linearGradient>
+<radialGradient id="g-csillag-1-shine" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(78 52) rotate(55) scale(120 90)"><stop stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M100.00,26.00 L164.09,63.00 L164.09,137.00 L100.00,174.00 L35.91,137.00 L35.91,63.00Z" fill="url(#g-csillag-1)" stroke="url(#g-csillag-1)" stroke-width="20" stroke-linejoin="round"/>
+<path d="M100.00,26.00 L164.09,63.00 L164.09,137.00 L100.00,174.00 L35.91,137.00 L35.91,63.00Z" fill="url(#g-csillag-1-shine)"/>
+<path d="M100.00,34.00 L157.16,67.00 L157.16,133.00 L100.00,166.00 L42.84,133.00 L42.84,67.00Z" stroke="#DCD3FF" stroke-opacity="0.7" stroke-width="2.5" stroke-linejoin="round"/>
+<g transform="translate(40.54 29.25) scale(2.35)"><path d="M23.7664 16.0003H18.4706L19.6476 12.8042H26.5584L27.6631 9.80469H17.5221L12.2031 24.25H15.4332L17.366 18.9998H22.6617L23.7664 16.0003Z" fill="white"/><path d="M29.2781 9.80469L19.4191 36.5761L15.4332 25.7502H12.2031L17.5221 40.1956H21.3162L32.5083 9.80469H29.2781Z" fill="white"/><path d="M38.3847 24.2508L33.5913 11.2324L31.9762 15.6183L33.2219 19.0006H30.7297L29.625 22.0009H34.3265L35.1546 24.2508H38.3847Z" fill="white"/><path d="M28.2496 25.75L22.9297 40.1953H26.1598L30.375 28.7504H34.0549L30.9452 37.1959H28.8795L27.7749 40.1953H33.0706L38.3896 25.75H28.2496Z" fill="white"/></g>
+<path d="M0.00,-11.50 L2.88,-3.96 L10.94,-3.55 L4.66,1.51 L6.76,9.30 L0.00,4.90 L-6.76,9.30 L-4.66,1.51 L-10.94,-3.55 L-2.88,-3.96Z" transform="translate(100.0 142) scale(1.0)" fill="#ffffff"/>
+</svg>

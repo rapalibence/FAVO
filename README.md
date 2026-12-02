@@ -36,14 +36,14 @@ npm run build    # éles build
 **Javítások**
 - Minden menüpont és gomb működő horgonyra mutat (az eredetin mind `#` volt); a „GYIK” menüponthoz új GYIK-szekció készült, kizárólag az oldalon már szereplő állításokból.
 - „4 lépés”: középső panel kiválasztásakor a jobb szélső panel kilógott – javítva; tableten/mobilon a csukott lépések üres kék blokkok helyett kompakt, feliratos sávok.
-- Rangok: a jelvények a nevükhöz illő képet kapják (eddig egy pozícióval el voltak csúszva, a Legenda jelvény hiányzott).
+- Rangok: a végleges ranglista (2026-11-12) szerint – Szikra (3 szint), Láng (3), Csillag (3), Legenda (2), FAVO One. Új jelvények (`public/images/rank-*.svg`, generátor: `scripts/make_badges.py`): szám és római szám nélkül, a szintet a szikrák / lángok / csillagok száma mutatja, szárny és szalag nélkül.
 - Ismétlődő feliratok javítva („ismerősöknek ×2” → „ismerősöknek / barátoknak”, „a te városodról ×2”, „Cookie-k ×2”).
 - Mobil láblécben a telefon/e-mail link működik.
 - A Webflow-űrlap helyett saját feliratkozási végpont (validálás, spamcsapda).
 
 **Fejlesztések**
 - Sticky, áttetsző menü görgetéskor (az eredeti szkript ezt előkészítette, de CSS nem tartozott hozzá).
-- Rang-karusszel: kattintható rangjelölők, szünet egérrel/fókusszal.
+- Rang-karusszel: rangcsaládonként lapoz, alatta a szintek jelvényei; kattintható jelölők, szünet egérrel/fókusszal.
 - Tesztelői slider: húzással/swipe-pal is léptethető.
 - A futószalag üres fehér kártyái helyett témacímkék (`lib/content.ts` → `marqueeTopics`).
 - CTA: a drótváz-helykitöltő helyett az app ikonja.

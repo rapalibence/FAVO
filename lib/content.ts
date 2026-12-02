@@ -99,19 +99,48 @@ export const steps = {
   ],
 };
 
+/**
+ * Rangok – a 2026-11-12-i végleges ranglista: Szikra (3 szint), Láng (3), Csillag (3),
+ * Legenda (2), FAVO One (1). A jelvényeken nincs szám: a szintet a szikrák / lángok /
+ * csillagok száma mutatja (public/images/rank-*.svg).
+ */
+export type RankSymbol = "spark" | "flame" | "star";
+
 export const ranks = {
-  title: "Felfedezőből Legenda.",
-  subtitle: "8 rang, végtelen lehetőség.",
+  title: "Szikrából Legenda.",
+  subtitle: "12 rang, a csúcson a FAVO One.",
   cta: "pontrendszer és tokenek →",
-  items: [
-    { name: "Felfedező", badge: "/images/badge-felfedezo.svg", text: "Minél több szavazást indítasz, szavazol vagy ismerőst hívsz meg , annál előrébb lépsz." },
-    { name: "Építő", badge: "/images/badge-epito.svg", text: "Az ötleteket tettekre váltja, és megteremti a tartós hatás alapjait." },
-    { name: "Mozgósító", badge: "/images/badge-mozgosito.svg", text: "Embereket hoz össze, lendületet teremt, és másokat is cselekvésre ösztönöz." },
-    { name: "Inspirátor", badge: "/images/badge-inspirator.svg", text: "Ötleteivel, tetteivel és szemléletével motiválja és inspirálja a környezetét." },
-    { name: "Befolyásoló", badge: "/images/badge-befolyasolo.svg", text: "Hatással van a közösségre, formálja a gondolkodást, és szélesebb körű változást indít el." },
-    { name: "Nagykövet", badge: "/images/badge-nagykovet.svg", text: "Hitelesen képviseli az ügyet, és másokat is arra ösztönöz, hogy csatlakozzanak." },
-    { name: "Ikon", badge: "/images/badge-ikon.svg", text: "Meghatározó példává válik, és maradandó hatást gyakorol másokra." },
-    { name: "Legenda", badge: "/images/badge-legenda.svg", text: "Kiemelkedő hatása maradandó örökséget teremt, és hosszú távon inspirál másokat." },
+  families: [
+    {
+      name: "Szikra",
+      symbol: "spark" as RankSymbol,
+      levels: ["/images/rank-szikra-1.svg", "/images/rank-szikra-2.svg", "/images/rank-szikra-3.svg"],
+      text: "Itt kezd mindenki. Szavazol, kérdést indítasz, meghívod a haverokat – és minden aktivitással közelebb kerülsz a következő szikrához.",
+    },
+    {
+      name: "Láng",
+      symbol: "flame" as RankSymbol,
+      levels: ["/images/rank-lang-1.svg", "/images/rank-lang-2.svg", "/images/rank-lang-3.svg"],
+      text: "Már rendszeresen ott vagy. A kérdéseid beindítják a beszélgetést, és egyre többen kíváncsiak a véleményedre.",
+    },
+    {
+      name: "Csillag",
+      symbol: "star" as RankSymbol,
+      levels: ["/images/rank-csillag-1.svg", "/images/rank-csillag-2.svg", "/images/rank-csillag-3.svg"],
+      text: "A kérdéseid messzire jutnak, a közösséged számít rád. Itt már te is formálod, miről szól a FAVO.",
+    },
+    {
+      name: "Legenda",
+      symbol: "star" as RankSymbol,
+      levels: ["/images/rank-legenda-1.svg", "/images/rank-legenda-2.svg"],
+      text: "Kevesen jutnak idáig. A hatásod maradandó, és másokat is arra inspirálsz, hogy hallassák a hangjukat.",
+    },
+    {
+      name: "FAVO One",
+      symbol: "spark" as RankSymbol,
+      levels: ["/images/rank-favo-one.svg"],
+      text: "A csúcs. Egyetlen szint, egyetlen jelvény – ennél feljebb nincs.",
+    },
   ],
 };
 
@@ -161,7 +190,7 @@ export const faq = {
     },
     {
       q: "Mire jók a FAVO pontok és a token?",
-      a: "Minden aktivitás FAVO pontot ér: szavazás, kérdésindítás, ismerős meghívása. 100 pont = 1 FAVO token. A pontokkal a rangokban is előrébb lépsz, Felfedezőtől egészen Legendáig.",
+      a: "Minden aktivitás FAVO pontot ér: szavazás, kérdésindítás, ismerős meghívása. 100 pont = 1 FAVO token. A pontokkal a rangokban is előrébb lépsz, az első Szikrától egészen a FAVO One-ig.",
     },
     {
       q: "Mennyire biztonságos a FAVO?",

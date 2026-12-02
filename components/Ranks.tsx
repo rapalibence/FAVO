@@ -2,13 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ranks } from "@/lib/content";
+import RankSymbol from "./RankSymbol";
 
 const ROTATION_TIME = 500;
 const HOLD_TIME = 3500;
 const DEPTH = 12;
 
 /**
- * Rang-karusszel: a jelvény 3D-ben elfordul, a következő rang beúszik.
+ * Rang-karusszel: a jelvény 3D-ben elfordul, a következő rangcsalád beúszik
+ * (Szikra → Láng → Csillag → Legenda → FAVO One, alattuk a szintek jelvényei).
  * Az eredeti Webflow-szkript (steps-content-wraper-2) logikájának React-portja,
  * kiegészítve kattintható rangjelölőkkel és szüneteltetéssel (hover / fókusz).
  */
@@ -60,7 +62,7 @@ export default function Ranks() {
     stop();
     if (!inViewRef.current || pausedRef.current || document.hidden) return;
     timerRef.current = window.setInterval(() => {
-      goTo((indexRef.current + 1) % ranks.items.length);
+      goTo((indexRef.current + 1) % ranks.families.length);
     }, HOLD_TIME + ROTATION_TIME);
   }, [goTo, stop]);
 
@@ -118,64 +120,76 @@ export default function Ranks() {
         </div>
         <div onMouseEnter={pause} onMouseLeave={resume} onFocus={pause} onBlur={resume}>
           <div className="steps-content-wraper-2" ref={wrapperRef} aria-live="polite">
-            {ranks.items.map((rank, i) => (
-              <div
-                key={rank.name}
-                ref={(el) => {
-                  if (el) stepsRef.current[i] = el;
-                }}
-                className={`steps-block-2 _${i + 1}${i === 0 ? " is-active" : ""}`}
-                style={i === 0 ? undefined : { display: "none" }}
-                aria-hidden={i === 0 ? undefined : true}
-              >
-                <div className="badage-box-2">
-                  <div className="badge-extrusion-2" aria-hidden="true">
-                    {Array.from({ length: DEPTH }, (_, k) => {
-                      const depthIndex = DEPTH - k; // DEPTH..1
-                      const offset = (DEPTH - depthIndex + 1) * 0.8;
-                      return (
-                        <img
-                          key={k}
-                          src={rank.badge}
-                          alt=""
-                          className="badge-depth-layer-2"
-                          style={{
-                            transform: `translate3d(${offset}px, ${offset}px, ${-depthIndex}px)`,
-                            opacity: 0.18 + ((DEPTH - depthIndex) / DEPTH) * 0.35,
-                          }}
-                        />
-                      );
-                    })}
-                  </div>
-                  <img src={rank.badge} alt={`${rank.name} rang jelvénye`} width={200} height={200} loading="lazy" />
-                </div>
-                <div className="badage-content-2">
-                  <div className="badage-content-inner">
-                    <div className="num-2">
-                      <div>{i + 1}</div>
+            {ranks.families.map((fam, i) => {
+              const top = fam.levels[fam.levels.length - 1];
+              return (
+                <div
+                  key={fam.name}
+                  ref={(el) => {
+                    if (el) stepsRef.current[i] = el;
+                  }}
+                  className={`steps-block-2 _${i + 1}${i === 0 ? " is-active" : ""}`}
+                  style={i === 0 ? undefined : { display: "none" }}
+                  aria-hidden={i === 0 ? undefined : true}
+                >
+                  <div className="badage-box-2">
+                    <div className="badge-extrusion-2" aria-hidden="true">
+                      {Array.from({ length: DEPTH }, (_, k) => {
+                        const depthIndex = DEPTH - k; // DEPTH..1
+                        const offset = (DEPTH - depthIndex + 1) * 0.8;
+                        return (
+                          <img
+                            key={k}
+                            src={top}
+                            alt=""
+                            className="badge-depth-layer-2"
+                            style={{
+                              transform: `translate3d(${offset}px, ${offset}px, ${-depthIndex}px)`,
+                              opacity: 0.18 + ((DEPTH - depthIndex) / DEPTH) * 0.35,
+                            }}
+                          />
+                        );
+                      })}
                     </div>
-                    <div className="div-block-4">
-                      <h4 className="heading-h4 left">{i === 0 ? rank.name : <strong>{rank.name}</strong>}</h4>
-                      <p className="paragrapgh-md font">{rank.text}</p>
+                    <img src={top} alt={`${fam.name} rang jelvénye`} width={200} height={200} loading="lazy" />
+                  </div>
+                  <div className="badage-content-2">
+                    <div className="badage-content-inner">
+                      <div className={`num-2 rank-symbol rank-symbol--${fam.symbol}${fam.name === "FAVO One" ? " rank-symbol--one" : ""}`}>
+                        <RankSymbol symbol={fam.symbol} />
+                      </div>
+                      <div className="div-block-4">
+                        <h4 className="heading-h4 left">
+                          <strong>{fam.name}</strong>
+                        </h4>
+                        <ul className="rank-levels" aria-label={`${fam.name}: ${fam.levels.length} szint`}>
+                          {fam.levels.map((src, l) => (
+                            <li key={src}>
+                              <img src={src} alt={`${fam.name}, ${l + 1}. szint`} width={44} height={44} loading="lazy" />
+                            </li>
+                          ))}
+                        </ul>
+                        <p className="paragrapgh-md font">{fam.text}</p>
+                      </div>
+                    </div>
+                    <div className="badage-button-wraper-2">
+                      <a href="#gyik" className="parimary-button-3 lg">
+                        <div>{ranks.cta}</div>
+                      </a>
                     </div>
                   </div>
-                  <div className="badage-button-wraper-2">
-                    <a href="#gyik" className="parimary-button-3 lg">
-                      <div>{ranks.cta}</div>
-                    </a>
-                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="rank-dots" role="group" aria-label="Rang kiválasztása">
-            {ranks.items.map((rank, i) => (
+            {ranks.families.map((fam, i) => (
               <button
-                key={rank.name}
+                key={fam.name}
                 type="button"
                 className={`rank-dot${i === current ? " is-current" : ""}`}
-                aria-label={`${i + 1}. rang: ${rank.name}`}
+                aria-label={`Rangcsalád: ${fam.name}`}
                 aria-pressed={i === current}
                 onClick={() => goTo(i)}
               />

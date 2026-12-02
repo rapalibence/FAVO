@@ -272,7 +272,71 @@ button.menu-button {
   }
 }
 
-/* ---------- Rangok: jelölők + gomb hover ---------- */
+/* ---------- Rangok: családjel, szintjelvények, jelölők, gomb hover ---------- */
+.rank-symbol {
+  flex: none;
+}
+
+.rank-symbol--spark {
+  color: #0e96d5;
+}
+
+.rank-symbol--flame {
+  color: #f0532e;
+}
+
+.rank-symbol--star {
+  color: #5b45e0;
+}
+
+.steps-block-2._4 .rank-symbol--star {
+  color: #c98a00;
+}
+
+.rank-symbol--one {
+  color: #1ebef0;
+  background-color: #0e0e10;
+}
+
+.rank-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.rank-levels li {
+  line-height: 0;
+}
+
+.steps-block-2 .rank-levels {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.steps-block-2.is-active .rank-levels {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.3s ease 0.11s,
+    transform 0.35s ease 0.11s;
+}
+
+.rank-levels img {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 3px 5px rgba(14, 14, 15, 0.16));
+}
+
+@media screen and (max-width: 767px) {
+  .rank-levels img {
+    width: 38px;
+    height: 38px;
+  }
+}
+
 a.parimary-button-3 {
   transition: background-color 0.2s;
 }

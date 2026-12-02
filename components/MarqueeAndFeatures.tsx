@@ -92,8 +92,8 @@ export default function MarqueeAndFeatures() {
 
             <div className="wraper-box-1" {...rv("slideInBottom", 229, 14, DESKTOP)}>
               <img
-                src="/images/badge-legenda.svg"
-                alt="Legenda jelvény"
+                src="/images/rank-legenda-2.svg"
+                alt="Legenda rang jelvénye"
                 width={130}
                 height={130}
                 loading="lazy"
