@@ -63,20 +63,10 @@ section[id],
   }
 }
 
-/* ---------- Sticky menü (az eredeti oldal is-sticky szkriptje CSS nélkül maradt) ---------- */
+/* ---------- Ragadós menü (kinézete az eredeti embedből: embeds.css) ---------- */
 .navbar {
   position: sticky;
   top: 0;
-  z-index: 1000;
-}
-
-.navbar.is-sticky {
-  background-color: rgba(248, 248, 255, 0.88);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
-  box-shadow: 0 8px 24px rgba(14, 14, 15, 0.06);
-  padding-top: 12px;
-  padding-bottom: 12px;
 }
 
 .nav-link {
@@ -117,10 +107,6 @@ button.menu-button {
     margin-top: 6px;
   }
 
-  .navbar.is-sticky {
-    padding-top: 10px;
-    padding-bottom: 10px;
-  }
 }
 
 @keyframes navDrop {
@@ -605,7 +591,10 @@ button:focus-visible {
 
   [data-rv],
   .faq-item[open] .faq-a,
-  .navbar.is-open .nav-menu {
+  .navbar.is-open .nav-menu,
+  .switch,
+  .question-img,
+  .large-button {
     transition: none !important;
     animation: none !important;
   }
@@ -625,7 +614,9 @@ button:focus-visible {
   --blue-strong: #0a78ad;
 }
 
-/* F9 – a becsúszó elemek ne billegtessék oldalra az oldalt (iOS) */
+/* F9 – a becsúszó elemek ne billegtessék oldalra az oldalt (iOS).
+   A body-n is kell a clip: a Webflow-féle overflow-x: hidden görgetőkeretté
+   tenné a body-t, és a ragadós menü leesne. */
 html,
 .body {
   overflow-x: clip;
@@ -711,6 +702,12 @@ h3:where(.as-h5) {
 .store-soon {
   position: relative;
   cursor: default;
+}
+
+/* ≤767 px-en a Webflow 100% szélesre húzza a gombot: a címke a kép mellett maradjon */
+.button-l.store-soon {
+  width: fit-content;
+  max-width: 100%;
 }
 
 .store-soon img {
@@ -1092,11 +1089,11 @@ h3:where(.as-h5) {
   font-weight: 600;
 }
 
-/* Lábléc: a rejtett „Cég” oszlop helyét ne hagyja üresen */
-@media screen and (max-width: 767px) {
-  .footer-content {
-    grid-template-columns: 1fr;
-    justify-items: center;
+/* Lábléc: ha a „Cég” oszlop rejtve van, a „Termék” oszlop ne a bal félben
+   álljon egyedül (tableten/mobilon a blokkok 48% szélesek), hanem középen */
+@media screen and (max-width: 991px) {
+  .footer-block.footer-block--solo {
+    width: 100%;
   }
 }
 
@@ -1124,8 +1121,10 @@ h3:where(.as-h5) {
     flex: 0 1 294px;
   }
 
+  /* 272 px-es kép + 2×1 px keret: ennyi az eredeti természetes szélessége;
+     szűkebb helyen zsugorodhat, de nem nyúlik (tableten is középre zár) */
   .box-content.box-small .inner-box {
-    flex: 1 1 0;
+    flex: 0 1 274px;
     min-width: 0;
   }
 }
@@ -1140,4 +1139,14 @@ h3:where(.as-h5) {
     right: 50%;
     transform: translateX(50%);
   }
+}
+
+/* „Mire használhatod” 3. kártya: az új Legenda-jelvény rajza a 200 px-es vásznon
+   ~75%-ot foglal, ezért nagyobbra vesszük, hogy vizuálisan az eredeti 130 px-es
+   jelvénnyel egyezzen (a középpontja ugyanott marad). */
+.wraper-box-1 .badges {
+  width: 164px;
+  height: 164px;
+  top: -58px;
+  right: 27px;
 }

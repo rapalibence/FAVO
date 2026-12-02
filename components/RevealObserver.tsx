@@ -3,50 +3,65 @@
 import { useEffect } from "react";
 
 /**
- * Egyetlen megfigyelő az összes [data-rv] elemhez.
+ * Egyetlen figyelő az összes [data-rv] elemhez.
  * Az elem akkor indul, amikor a teteje a nézet aljától számított
  * `data-rv-offset` százaléknyira bekerül (Webflow "Offset" szemantika).
+ *
+ * Szándékosan nem IntersectionObserver: az a vízszintesen eltolt kezdőhelyzetet
+ * is figyelembe veszi, így a képernyő széléről becsúszó elemet (pl. a csoportok
+ * „+” gombját mobilon) a body vágása miatt soha nem látta, és az láthatatlan maradt.
+ * Itt csak a függőleges helyzet számít, mint a Webflow IX2-ben.
  */
 export default function RevealObserver() {
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-rv]:not(.is-in)"));
-    if (!els.length) return;
+    let pending = Array.from(document.querySelectorAll<HTMLElement>("[data-rv]:not(.is-in)"));
+    if (!pending.length) return;
 
+    const timers: number[] = [];
     const reveal = (el: HTMLElement) => {
       el.classList.add("is-in");
       const delay = Number(el.dataset.rvDelay || 0);
-      window.setTimeout(() => el.setAttribute("data-rv-done", ""), delay + 1100);
+      timers.push(window.setTimeout(() => el.setAttribute("data-rv-done", ""), delay + 1100));
     };
 
-    if (!("IntersectionObserver" in window)) {
-      els.forEach(reveal);
-      return;
-    }
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      // Előbb minden mérés, utána minden írás (ne legyen layout-ugráltatás).
+      const due: HTMLElement[] = [];
+      pending = pending.filter((el) => {
+        const r = el.getBoundingClientRect();
+        if (!r.width && !r.height) return true; // ezen a törésponton rejtett
+        const line = vh * (1 - Number(el.dataset.rvOffset || 0) / 100);
+        // Ami a vonal fölé ért, vagy amit egy horgonyugrás már átugrott, induljon.
+        if (r.top < line) {
+          due.push(el);
+          return false;
+        }
+        return true;
+      });
+      due.forEach(reveal);
+      if (!pending.length) detach();
+    };
 
-    const groups = new Map<number, HTMLElement[]>();
-    for (const el of els) {
-      const off = Number(el.dataset.rvOffset || 0);
-      groups.set(off, [...(groups.get(off) || []), el]);
-    }
+    const schedule = () => {
+      if (!raf) raf = window.requestAnimationFrame(check);
+    };
+    const detach = () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
 
-    const observers: IntersectionObserver[] = [];
-    groups.forEach((list, off) => {
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              reveal(entry.target as HTMLElement);
-              io.unobserve(entry.target);
-            }
-          }
-        },
-        { rootMargin: `0px 0px -${off}% 0px`, threshold: 0 },
-      );
-      list.forEach((el) => io.observe(el));
-      observers.push(io);
-    });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    check();
 
-    return () => observers.forEach((io) => io.disconnect());
+    return () => {
+      detach();
+      if (raf) window.cancelAnimationFrame(raf);
+      timers.forEach((t) => window.clearTimeout(t));
+    };
   }, []);
 
   return null;

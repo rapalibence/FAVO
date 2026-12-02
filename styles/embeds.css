@@ -1197,3 +1197,45 @@
   to { transform: translateY(0%); }
 }
 
+
+
+/* =========================================
+   NAVBAR + LEBEGŐ ELEMEK (az eredeti „Navbar” embed blokkja)
+   A ragadós állapot itt position: sticky (site.css), nem fixed:
+   így a tartalom nem ugrik meg, amikor a menü rögzül.
+========================================= */
+
+.navbar {
+  width: 100%;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  z-index: 9999;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.navbar.is-sticky {
+  background: ghostwhite;
+  border-bottom: 1px solid #1bb5eabf;
+}
+
+.switch,
+.question-img,
+.large-button {
+  animation: upDown 3s ease-in-out infinite;
+}
+
+@keyframes upDown {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}

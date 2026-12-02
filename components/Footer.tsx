@@ -45,7 +45,7 @@ export default function Footer() {
                 <div
                   key={col.title}
                   id={i === 0 ? "w-node-_6c850642-bed3-0808-6673-6e644ee03723-55230373" : "w-node-_6c850642-bed3-0808-6673-6e644ee0372c-55230373"}
-                  className="footer-block"
+                  className={columns.length === 1 ? "footer-block footer-block--solo" : "footer-block"}
                 >
                   <div className="title-small">{col.title}</div>
                   {col.links.map((l) => (
