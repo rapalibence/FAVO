@@ -1,0 +1,1199 @@
+/* Az eredeti oldal egyedi (Webflow Embed) CSS blokkjai: marquee, lépések, rangok, tesztelői marquee */
+
+
+/* =========================================
+   MAIN MARQUEE
+========================================= */
+
+.marquee-horizontal {
+  width: 100%;
+  height: 150px;
+  position: relative;
+  overflow: hidden;
+}
+
+.marquee-horizontal-css {
+  display: none;
+}
+
+
+/* =========================================
+   TRACK - DESKTOP
+========================================= */
+
+.track-horizontal {
+  display: flex;
+  align-items: flex-start;
+
+  width: max-content;
+  height: auto;
+
+  gap: 55px;
+
+  animation: logoMarquee 35s linear infinite;
+
+  will-change: transform;
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.marquee-text {
+  display: block;
+  object-fit: contain;
+  transform-origin: center center;
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   DESKTOP ARC
+========================================= */
+
+.marquee-text:nth-child(1),
+.marquee-text:nth-child(11) {
+  transform: translateY(52px) rotate(-18deg);
+}
+
+.marquee-text:nth-child(2),
+.marquee-text:nth-child(12) {
+  transform: translateY(30px) rotate(-10deg);
+}
+
+.marquee-text:nth-child(3),
+.marquee-text:nth-child(13) {
+  transform: translateY(15px) rotate(-5deg);
+}
+
+.marquee-text:nth-child(4),
+.marquee-text:nth-child(14) {
+  transform: translateY(8px) rotate(0deg);
+}
+
+.marquee-text:nth-child(5),
+.marquee-text:nth-child(15) {
+  transform: translateY(10px) rotate(3deg);
+}
+
+.marquee-text:nth-child(6),
+.marquee-text:nth-child(16) {
+  transform: translateY(22px) rotate(7deg);
+}
+
+.marquee-text:nth-child(7),
+.marquee-text:nth-child(17) {
+  transform: translateY(40px) rotate(13deg);
+}
+
+.marquee-text:nth-child(8),
+.marquee-text:nth-child(18) {
+  transform: translateY(62px) rotate(18deg);
+}
+
+.marquee-text:nth-child(9),
+.marquee-text:nth-child(19) {
+  transform: translateY(52px) rotate(-18deg);
+}
+
+.marquee-text:nth-child(10),
+.marquee-text:nth-child(20) {
+  transform: translateY(30px) rotate(-10deg);
+}
+
+
+/* =========================================
+   DESKTOP MARQUEE
+========================================= */
+
+@keyframes logoMarquee {
+
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+
+}
+
+
+/* =========================================
+   HOVER
+========================================= */
+
+.marquee-horizontal:hover .track-horizontal {
+  animation-play-state: paused;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media screen and (max-width: 991px) {
+
+  .marquee-horizontal {
+    height: 130px;
+  }
+
+  .track-horizontal {
+    gap: 35px;
+    animation-duration: 30s;
+  }
+
+  .marquee-text {
+    width: 140px;
+    min-width: 140px;
+    height: 42px;
+  }
+
+  .marquee-text:nth-child(1),
+  .marquee-text:nth-child(11) {
+    transform: translateY(42px) rotate(-16deg);
+  }
+
+  .marquee-text:nth-child(2),
+  .marquee-text:nth-child(12) {
+    transform: translateY(25px) rotate(-9deg);
+  }
+
+  .marquee-text:nth-child(3),
+  .marquee-text:nth-child(13) {
+    transform: translateY(12px) rotate(-4deg);
+  }
+
+  .marquee-text:nth-child(4),
+  .marquee-text:nth-child(14) {
+    transform: translateY(6px) rotate(0deg);
+  }
+
+  .marquee-text:nth-child(5),
+  .marquee-text:nth-child(15) {
+    transform: translateY(8px) rotate(3deg);
+  }
+
+  .marquee-text:nth-child(6),
+  .marquee-text:nth-child(16) {
+    transform: translateY(18px) rotate(7deg);
+  }
+
+  .marquee-text:nth-child(7),
+  .marquee-text:nth-child(17) {
+    transform: translateY(34px) rotate(13deg);
+  }
+
+  .marquee-text:nth-child(8),
+  .marquee-text:nth-child(18) {
+    transform: translateY(50px) rotate(17deg);
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+   ONE SMOOTH CONTINUOUS C
+========================================= */
+
+@media screen and (max-width: 767px) {
+
+  .marquee-horizontal {
+    width: 100%;
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+  }
+
+
+  /* -----------------------------------------
+     VERTICAL TRACK
+  ----------------------------------------- */
+
+  .track-horizontal {
+    display: block;
+
+    position: relative;
+
+    width: 100%;
+    height: 1040px;
+
+    margin: 0;
+    padding: 0;
+
+    animation: mobileCMarquee 18s linear infinite;
+
+    will-change: transform;
+  }
+
+
+  /* -----------------------------------------
+     MOBILE CARD
+  ----------------------------------------- */
+
+  .marquee-text {
+    position: absolute;
+
+    width: 140px;
+    min-width: 140px;
+    height: 38px;
+
+    margin: 0;
+
+    display: block;
+
+    object-fit: contain;
+
+    transform: none !important;
+  }
+
+
+  /* =========================================
+     FIRST C
+  ========================================= */
+
+  .marquee-text:nth-child(1),
+  .marquee-text:nth-child(11) {
+    top: 0;
+    left: -50px;
+  }
+
+  .marquee-text:nth-child(2),
+  .marquee-text:nth-child(12) {
+    top: 52px;
+    left: 10px;
+  }
+
+  .marquee-text:nth-child(3),
+  .marquee-text:nth-child(13) {
+    top: 104px;
+    left: 65px;
+  }
+
+  .marquee-text:nth-child(4),
+  .marquee-text:nth-child(14) {
+    top: 156px;
+    left: 105px;
+  }
+
+  .marquee-text:nth-child(5),
+  .marquee-text:nth-child(15) {
+    top: 208px;
+    left: 118px;
+  }
+
+  .marquee-text:nth-child(6),
+  .marquee-text:nth-child(16) {
+    top: 260px;
+    left: 105px;
+  }
+
+  .marquee-text:nth-child(7),
+  .marquee-text:nth-child(17) {
+    top: 312px;
+    left: 65px;
+  }
+
+  .marquee-text:nth-child(8),
+  .marquee-text:nth-child(18) {
+    top: 364px;
+    left: 10px;
+  }
+
+  .marquee-text:nth-child(9),
+  .marquee-text:nth-child(19) {
+    top: 416px;
+    left: -50px;
+  }
+
+  .marquee-text:nth-child(10),
+  .marquee-text:nth-child(20) {
+    top: 468px;
+    left: 10px;
+  }
+
+
+  /* =========================================
+     SECOND C
+     EXACT SAME CURVE - 520px BELOW
+  ========================================= */
+
+  .marquee-text:nth-child(11) {
+    top: 520px;
+  }
+
+  .marquee-text:nth-child(12) {
+    top: 572px;
+  }
+
+  .marquee-text:nth-child(13) {
+    top: 624px;
+  }
+
+  .marquee-text:nth-child(14) {
+    top: 676px;
+  }
+
+  .marquee-text:nth-child(15) {
+    top: 728px;
+  }
+
+  .marquee-text:nth-child(16) {
+    top: 780px;
+  }
+
+  .marquee-text:nth-child(17) {
+    top: 832px;
+  }
+
+  .marquee-text:nth-child(18) {
+    top: 884px;
+  }
+
+  .marquee-text:nth-child(19) {
+    top: 936px;
+  }
+
+  .marquee-text:nth-child(20) {
+    top: 988px;
+  }
+
+
+  /* =========================================
+     SMOOTH INFINITE MOBILE MARQUEE
+  ========================================= */
+
+  @keyframes mobileCMarquee {
+
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-520px);
+    }
+
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+  .marquee-horizontal {
+    height: 300px;
+  }
+
+  .track-horizontal {
+    animation-duration: 18s;
+  }
+
+  .marquee-text {
+    width: 135px;
+    min-width: 135px;
+    height: 37px;
+  }
+
+
+  /* FIRST C */
+
+  .marquee-text:nth-child(1),
+  .marquee-text:nth-child(11) {
+    top: 0;
+    left: -50px;
+  }
+
+  .marquee-text:nth-child(2),
+  .marquee-text:nth-child(12) {
+    top: 52px;
+    left: 10px;
+  }
+
+  .marquee-text:nth-child(3),
+  .marquee-text:nth-child(13) {
+    top: 104px;
+    left: 65px;
+  }
+
+  .marquee-text:nth-child(4),
+  .marquee-text:nth-child(14) {
+    top: 156px;
+    left: 105px;
+  }
+
+  .marquee-text:nth-child(5),
+  .marquee-text:nth-child(15) {
+    top: 208px;
+    left: 118px;
+  }
+
+  .marquee-text:nth-child(6),
+  .marquee-text:nth-child(16) {
+    top: 260px;
+    left: 105px;
+  }
+
+  .marquee-text:nth-child(7),
+  .marquee-text:nth-child(17) {
+    top: 312px;
+    left: 65px;
+  }
+
+  .marquee-text:nth-child(8),
+  .marquee-text:nth-child(18) {
+    top: 364px;
+    left: 10px;
+  }
+
+  .marquee-text:nth-child(9),
+  .marquee-text:nth-child(19) {
+    top: 416px;
+    left: -50px;
+  }
+
+  .marquee-text:nth-child(10),
+  .marquee-text:nth-child(20) {
+    top: 468px;
+    left: 10px;
+  }
+
+
+  /* SECOND C */
+
+  .marquee-text:nth-child(11) {
+    top: 520px;
+  }
+
+  .marquee-text:nth-child(12) {
+    top: 572px;
+  }
+
+  .marquee-text:nth-child(13) {
+    top: 624px;
+  }
+
+  .marquee-text:nth-child(14) {
+    top: 676px;
+  }
+
+  .marquee-text:nth-child(15) {
+    top: 728px;
+  }
+
+  .marquee-text:nth-child(16) {
+    top: 780px;
+  }
+
+  .marquee-text:nth-child(17) {
+    top: 832px;
+  }
+
+  .marquee-text:nth-child(18) {
+    top: 884px;
+  }
+
+  .marquee-text:nth-child(19) {
+    top: 936px;
+  }
+
+  .marquee-text:nth-child(20) {
+    top: 988px;
+  }
+
+}
+
+
+/* ====== EMBED ====== */
+
+.body {
+    overflow-x: hidden;
+}
+/* =========================================
+   LAYOUT
+========================================= */
+
+.roadmap_layout {
+  display: flex !important;
+  width: 100% !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+  height: auto !important;
+}
+
+
+/* =========================================
+   PANEL
+========================================= */
+
+.roadmap_panel {
+  position: relative !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+
+  box-sizing: border-box !important;
+
+  flex-grow: 0 !important;
+  flex-shrink: 0 !important;
+
+  background: #007FD4 !important;
+
+  border-radius: 12px !important;
+
+  cursor: pointer;
+
+  /*overflow: hidden !important;*/
+
+  transition:
+    flex-basis 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.4s ease !important;
+}
+
+
+/* =========================================
+   PANEL SIZES
+========================================= */
+
+.roadmap_panel.active {
+  flex-basis: calc(46% - 6px) !important;
+
+  background: linear-gradient(
+    180deg,
+    #007FD4 0%,
+    #1499D7 48%,
+    #B34FEA 100%
+  ) !important;
+}
+
+.roadmap_panel.near {
+  flex-basis: calc(26% - 2px) !important;
+}
+
+.roadmap_panel.far {
+  flex-basis: 17% !important;
+}
+
+.roadmap_panel.farthest {
+  flex-basis: 11% !important;
+}
+
+
+/* =========================================
+   EVERYTHING HIDDEN IN INACTIVE PANELS
+========================================= */
+
+.roadmap_panel:not(.active) .roadmap_panel-number-row,
+.roadmap_panel:not(.active) .roadmap_panel-content,
+.roadmap_panel:not(.active) .roadmap_panel-content-header,
+.roadmap_panel:not(.active) .bottom-content-wrap,
+.roadmap_panel:not(.active) .dsktop-image {
+  display: none !important;
+}
+
+
+/* =========================================
+   ACTIVE NUMBER
+========================================= */
+
+.roadmap_panel.active .roadmap_panel-number-row {
+  display: block !important;
+
+  visibility: visible !important;
+  opacity: 1 !important;
+
+  height: auto !important;
+}
+
+
+/* =========================================
+   ACTIVE CONTENT
+========================================= */
+
+.roadmap_panel.active .roadmap_panel-content {
+  display: block !important;
+
+  visibility: visible !important;
+  opacity: 1 !important;
+
+  height: auto !important;
+  max-height: none !important;
+
+  overflow: visible !important;
+}
+
+
+/* =========================================
+   ACTIVE HEADER
+========================================= */
+
+.roadmap_panel.active .roadmap_panel-content-header {
+  display: block !important;
+
+  visibility: visible !important;
+  opacity: 1 !important;
+
+  height: auto !important;
+  max-height: none !important;
+
+  overflow: visible !important;
+}
+
+
+/* =========================================
+   ACTIVE BOTTOM CONTENT
+========================================= */
+
+.roadmap_panel.active .bottom-content-wrap {
+  /*display: block !important;*/
+
+  visibility: visible !important;
+  opacity: 1 !important;
+
+  /*height: auto !important;*/
+}
+
+
+/* =========================================
+   ACTIVE HEADING
+========================================= */
+
+.roadmap_panel.active .roadmap_panel-content-header h4 {
+  display: block !important;
+
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+
+/* =========================================
+   ACTIVE PARAGRAPH
+========================================= */
+
+.roadmap_panel.active .roadmap_panel-content-header p,
+.roadmap_panel.active .paragrapgh-sm {
+  display: block !important;
+
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+
+/* =========================================
+   ACTIVE IMAGE
+========================================= */
+
+.roadmap_panel.active .dsktop-image {
+  display: block !important;
+
+  visibility: visible !important;
+  opacity: 1 !important;
+
+  width: 80% !important;
+  /*max-width: 100% !important;*/
+
+  height: auto !important;
+  max-height: none !important;
+
+  object-fit: contain !important;
+
+  margin-top: 30px !important;
+}
+
+
+/* =========================================
+   HOVER
+========================================= */
+
+.roadmap_panel:hover {
+  background: #007FD4 !important;
+}
+
+.roadmap_panel.active:hover {
+  background: linear-gradient(
+    180deg,
+    #007FD4 0%,
+    #1499D7 48%,
+    #B34FEA 100%
+  ) !important;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media screen and (max-width: 767px) {
+.roadmap_panel.active .dsktop-image {
+
+  width: 100% !important;
+
+}
+
+  
+  .roadmap_layout {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  .roadmap_panel,
+  .roadmap_panel.active,
+  .roadmap_panel.near,
+  .roadmap_panel.far,
+  .roadmap_panel.farthest {
+    width: 100% !important;
+    flex-basis: auto !important;
+  }
+
+  .roadmap_panel:not(.active) {
+    height: 65px !important;
+    min-height: 65px !important;
+  }
+
+  .roadmap_panel.active {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+}
+
+
+/* ====== EMBED ====== */
+
+
+/* =========================================================
+   MAIN WRAPPER
+========================================================= */
+
+.steps-content-wraper-2 {
+  position: relative;
+  width: 100%;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+
+/* =========================================================
+   STEP BLOCKS
+========================================================= */
+
+.steps-content-wraper-2 .steps-block-2 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+
+  z-index: 1;
+}
+
+
+/* ACTIVE STEP */
+
+.steps-content-wraper-2 .steps-block-2.is-active {
+  position: relative;
+
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  z-index: 5;
+}
+
+
+/* =========================================================
+   BADGE BOX
+========================================================= */
+
+.steps-block-2 .badage-box-2 {
+  position: relative;
+  width: 64%;
+
+  perspective: 1400px;
+  transform-style: preserve-3d;
+
+  overflow: visible;
+}
+
+
+/* =========================================================
+   ORIGINAL BADGE
+========================================================= */
+
+.steps-block-2 .badage-box-2 > img {
+  position: relative;
+
+  display: block;
+
+  width: 50%;
+  height: auto;
+
+  z-index: 10;
+
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+
+  filter:
+    drop-shadow(0 12px 15px rgba(0, 0, 0, 0.16));
+}
+
+
+/* =========================================================
+   3D EXTRUSION CONTAINER
+========================================================= */
+
+.badge-extrusion-2 {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+
+  transform-style: preserve-3d;
+
+  z-index: 1;
+}
+
+
+/* =========================================================
+   EXTRUDED BADGE LAYERS
+========================================================= */
+
+.badge-depth-layer-2 {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  pointer-events: none;
+
+  transform-style: preserve-3d;
+
+  filter: brightness(0.65);
+}
+
+
+/* =========================================================
+   NEW BADGE ENTER
+========================================================= */
+
+.steps-block-2.badge-enter-2
+.badage-box-2 {
+
+  animation:
+    badgeEnter2
+    0.5s
+    ease-in
+    forwards;
+
+}
+
+
+/* =========================================================
+   OLD BADGE EXIT
+========================================================= */
+
+.steps-block-2.badge-exit-2
+.badage-box-2 {
+
+  animation:
+    badgeExit2
+    0.5s
+    ease-in
+    forwards;
+
+}
+
+
+/* =========================================================
+   ENTER ANIMATION
+========================================================= */
+
+@keyframes badgeEnter2 {
+
+  0% {
+    transform:
+      rotateY(-90deg)
+      translateZ(0)
+      scale(0.94);
+  }
+
+  30% {
+    transform:
+      rotateY(-55deg)
+      translateZ(20px)
+      scale(0.97);
+  }
+
+  60% {
+    transform:
+      rotateY(-20deg)
+      translateZ(32px)
+      scale(1);
+  }
+
+  82% {
+    transform:
+      rotateY(8deg)
+      translateZ(24px)
+      scale(1.01);
+  }
+
+  100% {
+    transform:
+      rotateY(0deg)
+      translateZ(15px)
+      scale(1);
+  }
+
+}
+
+
+/* =========================================================
+   EXIT ANIMATION
+========================================================= */
+
+@keyframes badgeExit2 {
+
+  0% {
+    transform:
+      rotateY(0deg)
+      translateZ(15px)
+      scale(1);
+  }
+
+  35% {
+    transform:
+      rotateY(35deg)
+      translateZ(25px)
+      scale(1);
+  }
+
+  70% {
+    transform:
+      rotateY(70deg)
+      translateZ(15px)
+      scale(0.97);
+  }
+
+  100% {
+    transform:
+      rotateY(90deg)
+      translateZ(0)
+      scale(0.94);
+  }
+
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.steps-block-2 .badage-content-2 {
+  opacity: 0;
+
+  transform:
+    translateX(30px);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.4s ease;
+}
+
+
+/* ACTIVE CONTENT */
+
+.steps-block-2.is-active .badage-content-2 {
+  opacity: 1;
+
+  transform:
+    translateX(0);
+}
+
+
+/* =========================================================
+   NUMBER + TEXT + BUTTON
+========================================================= */
+
+.steps-block-2 .num-2,
+.steps-block-2 .badage-content-2 h4,
+.steps-block-2 .badage-content-2 p,
+.steps-block-2 .badage-button-wraper-2 {
+
+  opacity: 0;
+
+  transform:
+    translateY(12px);
+}
+
+
+/* =========================================================
+   ACTIVE NUMBER
+========================================================= */
+
+.steps-block-2.is-active .num-2 {
+
+  opacity: 1;
+
+  transform:
+    translateY(0);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s ease;
+}
+
+
+/* =========================================================
+   ACTIVE HEADING
+========================================================= */
+
+.steps-block-2.is-active .badage-content-2 h4 {
+
+  opacity: 1;
+
+  transform:
+    translateY(0);
+
+  transition:
+    opacity 0.3s ease 0.08s,
+    transform 0.35s ease 0.08s;
+}
+
+
+/* =========================================================
+   ACTIVE PARAGRAPH
+========================================================= */
+
+.steps-block-2.is-active .badage-content-2 p {
+
+  opacity: 1;
+
+  transform:
+    translateY(0);
+
+  transition:
+    opacity 0.3s ease 0.14s,
+    transform 0.35s ease 0.14s;
+}
+
+
+/* =========================================================
+   ACTIVE BUTTON
+========================================================= */
+
+.steps-block-2.is-active
+.badage-button-wraper-2 {
+
+  opacity: 1;
+
+  transform:
+    translateY(0);
+
+  transition:
+    opacity 0.3s ease 0.20s,
+    transform 0.35s ease 0.20s;
+}
+
+
+/* =========================================================
+   EXTRA SHADOW DURING ROTATION
+========================================================= */
+
+.steps-block-2.badge-enter-2
+.badage-box-2 > img {
+
+  filter:
+    drop-shadow(
+      18px 12px 12px
+      rgba(0, 0, 0, 0.20)
+    );
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media screen and (max-width: 767px) {
+
+  .steps-content-wraper-2 {
+    perspective: 900px;
+  }
+
+  .steps-block-2 .badage-box-2 {
+    width: 100%;
+  }
+
+  .steps-block-2 .badage-box-2 > img {
+    width: 100%;
+  }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .steps-block-2.badge-enter-2
+  .badage-box-2,
+
+  .steps-block-2.badge-exit-2
+  .badage-box-2 {
+
+    animation: none !important;
+
+  }
+
+}
+
+
+/* ====== EMBED ====== */
+
+
+.track-vertical {
+  position: absolute;
+  /*white-space: nowrap;*/
+  will-change: transform;
+  animation: marquee-vertical 20s linear infinite;
+  /* manipulate the speed of the marquee by changing "20s" line above*/
+}
+
+@keyframes marquee-vertical {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+.track-vertical-alt{
+  position: absolute;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee-vertical-alt 20s linear infinite;
+  /* manipulate the speed of the marquee by changing "20s" line above*/
+}
+
+@keyframes marquee-vertical-alt {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0%); }
+}
+
