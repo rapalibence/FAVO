@@ -160,6 +160,8 @@ button.menu-button {
 
 @media screen and (max-width: 991px) {
   .marquee-chip {
+    width: auto;
+    min-width: 140px;
     font-size: 14px;
     border-radius: 10px;
     padding: 0 10px;
@@ -225,8 +227,7 @@ button.menu-button {
   font-size: 16px;
   font-weight: 700;
   line-height: 1.25;
-  hyphens: auto;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 /* Tableten/mobilon az eredeti csukott panelek a padding miatt több száz px magasak
@@ -612,5 +613,531 @@ button:focus-visible {
   .track-horizontal,
   .track-vertical {
     animation-duration: 120s !important;
+  }
+}
+
+/* =========================================================
+   UX-átvizsgálat utáni javítások (2026-12-02)
+   ========================================================= */
+
+:root {
+  /* A márkakék szövegre/gombra túl világos (3,3:1). Ez a sötétebb árnyalat ≥4,5:1. */
+  --blue-strong: #0a78ad;
+}
+
+/* F9 – a becsúszó elemek ne billegtessék oldalra az oldalt (iOS) */
+html,
+.body {
+  overflow-x: clip;
+}
+
+/* F17 – a kártyacímek h3-ak lettek, de a régi h4/h5 méretben maradnak */
+h3:where(.as-h4) {
+  margin-top: 10px;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+h3:where(.as-h5) {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---------- F1, F13, F16, F23 – Hero ---------- */
+.hero-lead {
+  line-height: 1.5;
+}
+
+@media screen and (min-width: 992px) {
+  .hero-lead {
+    font-size: 18px;
+    width: 560px;
+  }
+}
+
+.hero-kicker {
+  margin-top: 10px;
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.nav-button.hero-primary {
+  width: auto;
+  height: 48px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-size: 16px;
+}
+
+.nav-button.hero-primary:hover {
+  background-color: var(--blue-strong);
+}
+
+.hero-link {
+  color: var(--blue-strong);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 2px;
+}
+
+.hero-link:hover {
+  color: var(--black-brand);
+}
+
+.hero-stores {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.hero-stores--soon {
+  margin-top: 16px;
+}
+
+.center-button .hero-cta-row,
+.center-button .hero-stores {
+  justify-content: center;
+}
+
+/* „Hamarosan” áruházgomb */
+.store-soon {
+  position: relative;
+  cursor: default;
+}
+
+.store-soon img {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+.store-soon:hover {
+  opacity: 1;
+}
+
+.store-soon-tag {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  padding: 2px 8px;
+  color: #fff;
+  background-color: var(--blue-strong);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* Hero kép: a címkék HTML-ben, olvasható méretben (korábban 8 px-esen a képbe égetve) */
+.hero-visual img {
+  display: block;
+  width: 100%;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-tags li {
+  padding: 4px 10px;
+  color: #fff;
+  background-color: var(--blue-strong);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.hero-visual .hero-tags {
+  position: absolute;
+  left: 0.8%;
+  top: 69.6%;
+}
+
+.mobile-banner .hero-tags {
+  justify-content: center;
+  margin: 4px 0 18px;
+}
+
+@media screen and (max-width: 767px) {
+  .center-button .hero-cta-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .center-button .hero-stores .button-l {
+    width: auto;
+  }
+}
+
+/* ---------- F3, F15, F18 – futószalag felirat, térközök ---------- */
+.heading-marquee {
+  margin-top: 20px;
+  margin-bottom: 0;
+  line-height: 1.25;
+}
+
+@media screen and (max-width: 767px) {
+  /* Mobilon a C-ív helyett vízszintes sor, alatta középre zárt felirat */
+  .marquee-horizontal {
+    height: auto;
+    padding: 18px 0 8px;
+  }
+
+  .track-horizontal {
+    display: flex;
+    width: max-content;
+    height: auto;
+    gap: 14px;
+    animation: logoMarquee 30s linear infinite;
+  }
+
+  .marquee-text {
+    position: static;
+    transform: none !important;
+  }
+
+  .marquee-chip {
+    width: auto;
+    min-width: 0;
+    height: 40px;
+    padding: 0 14px;
+  }
+
+  .text-wraper {
+    position: static;
+  }
+
+  .heading-marquee {
+    display: block;
+    width: auto;
+    max-width: 320px;
+    margin: 10px auto 0;
+    text-align: center;
+    font-size: 20px;
+    line-height: 1.3;
+  }
+}
+
+.faq-section {
+  padding-top: 100px;
+}
+
+@media screen and (max-width: 767px) {
+  .faq-section {
+    padding-top: 60px;
+  }
+}
+
+/* ---------- F5, F19 – „Mire használhatod” konténer ---------- */
+.service-wraper {
+  width: 100%;
+  max-width: 1230px;
+}
+
+.inner-wraper-content {
+  max-width: 100%;
+}
+
+/* ---------- F7 – kontraszt ---------- */
+.parimary-button-2,
+.parimary-button-3,
+.igen:not(.gray) {
+  background-color: var(--blue-strong);
+}
+
+.mid-blue {
+  color: var(--blue-strong);
+}
+
+.bottom-content-wrap,
+.bottom-content-wrap._100 {
+  background-color: rgba(14, 14, 15, 0.32);
+}
+
+.paragrapgh-sm {
+  color: #fff;
+}
+
+.roadmap_panel .paragrapgh-sm {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- F6 – 4 lépés tableten/mobilon: a szöveg a kép fölött ---------- */
+@media screen and (max-width: 991px) {
+  .roadmap_panel.active .roadmap_panel-content {
+    position: relative !important;
+    margin-top: 6px !important;
+    padding-top: 0.75rem;
+    padding-right: 0;
+  }
+
+  .roadmap_panel.active .roadmap_panel-content-header h3 {
+    width: auto;
+  }
+
+  .roadmap_panel.active .bottom-content-wrap.static {
+    width: auto;
+    max-width: 340px;
+    height: auto;
+    padding: 12px 14px;
+  }
+
+  .roadmap_panel.active .dsktop-image {
+    margin-top: 12px !important;
+  }
+
+  .roadmap_panel.active {
+    padding-bottom: 1.5rem !important;
+  }
+}
+
+/* ---------- F10, F11 – rang-karusszel vezérlők ---------- */
+.rank-dots {
+  align-items: center;
+  gap: 2px;
+}
+
+.rank-dot {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  background: none;
+}
+
+.rank-dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  background-color: #c9e4f3;
+  border-radius: 999px;
+  transition:
+    width 0.3s var(--ease-out-quart),
+    background-color 0.3s;
+}
+
+.rank-dot:hover {
+  background: none;
+}
+
+.rank-dot:hover::before {
+  background-color: #8fcbea;
+}
+
+.rank-dot.is-current {
+  width: 40px;
+  background: none;
+}
+
+.rank-dot.is-current::before {
+  width: 28px;
+  background-color: var(--blue-strong);
+}
+
+.rank-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 8px;
+  padding: 0;
+  color: var(--blue-strong);
+  background-color: #fff;
+  border: 1px solid #1bb5eabf;
+  border-radius: 999px;
+}
+
+.rank-toggle:hover {
+  color: #fff;
+  background-color: var(--blue-strong);
+}
+
+/* ---------- F12 – „Egy app…” kártyák mobilon rácsban ---------- */
+@media screen and (max-width: 991px) {
+  .inner-box-wraper {
+    overflow: visible;
+  }
+
+  .div-block {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: auto;
+    padding-bottom: 0;
+  }
+
+  .cards-inner-contnet,
+  .cards-inner-contnet._2nd {
+    width: auto;
+    margin-top: 0;
+  }
+
+  .div-block .cards-inner-contnet:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .div-block {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- F14 – tesztelői blokk (ha visszakapcsoljuk) ---------- */
+@media screen and (min-width: 992px) {
+  .testimonials-wraper {
+    align-items: center;
+  }
+}
+
+/* ---------- F20, F11 – lábléc ---------- */
+.footer-brand.w--current:hover {
+  transform: none;
+}
+
+.footer-link {
+  display: inline-block;
+  margin-top: 6px;
+  margin-bottom: 0;
+  padding: 6px 0;
+}
+
+/* ---------- F21 – aktív menüpont ---------- */
+.nav-link.is-current {
+  color: var(--blue-strong);
+  font-weight: 600;
+}
+
+/* ---------- F22 – csoport-CTA ikon ---------- */
+.groups-cta {
+  gap: 8px;
+}
+
+/* ---------- F23 – címkék olvashatóbbak ---------- */
+.tag-line {
+  font-size: 13px;
+}
+
+/* ---------- F24 – GYIK sorhossz ---------- */
+.faq-a p {
+  max-width: 62ch;
+}
+
+/* ---------- F25 – világos jelvénydoboz, hogy minden rangszín elváljon ---------- */
+.badage-box-2,
+.badage-box-2:hover {
+  background-image: linear-gradient(160deg, #eef8fd, #d4ecf9);
+  background-color: transparent;
+}
+
+/* ---------- F2 – várólista-kártya ---------- */
+.waitlist-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 380px;
+  text-align: center;
+}
+
+.waitlist-card .heading-h3 {
+  margin-top: 0;
+}
+
+.waitlist-text {
+  margin: 4px 0 18px;
+  color: #0e0e0fcc;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.nav-button.waitlist-button {
+  width: auto;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 15px;
+}
+
+.nav-button.waitlist-button:hover {
+  background-color: var(--blue-strong);
+}
+
+.waitlist-note {
+  margin: 12px 0 0;
+  color: #0e0e0f99;
+  font-size: 13px;
+}
+
+.waitlist-note span {
+  color: #0e0e0fcc;
+  font-weight: 600;
+}
+
+/* Lábléc: a rejtett „Cég” oszlop helyét ne hagyja üresen */
+@media screen and (max-width: 767px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+}
+
+/* Detektor utáni finomítások: csukott lépés kontrasztja, árva szavak, sorköz */
+.roadmap_component .roadmap_layout .roadmap_panel:not(.active),
+.roadmap_component .roadmap_layout .roadmap_panel:not(.active):hover {
+  background: #0b72b5 !important;
+}
+
+.hero-lead,
+.faq-a p,
+.waitlist-text,
+.steps-block-2 .paragrapgh-md {
+  text-wrap: pretty;
+}
+
+.steps-block-2 .paragrapgh-md {
+  line-height: 1.45;
+}
+
+/* A lusta betöltésű képek ne ugrasszák a layoutot (és a horgonylinkek célpontját):
+   a flex-elemek kapjanak méretet a kép betöltése előtt is. */
+@media screen and (min-width: 768px) {
+  .box-content-first {
+    flex: 0 1 294px;
+  }
+
+  .box-content.box-small .inner-box {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* Tableten a biztonsági kártyák ikonját ne takarja a szövegdoboz */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .image-small,
+  .image-small._2nd-img {
+    width: 120px;
+    height: 120px;
+    top: 7%;
+    right: 50%;
+    transform: translateX(50%);
   }
 }

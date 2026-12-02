@@ -1,6 +1,50 @@
-import { hero } from "@/lib/content";
+import { hero, waitlist } from "@/lib/content";
+import { storesLive, waitlistHref } from "@/lib/cta";
 import { rv } from "@/lib/reveal";
 import StoreButtons from "./StoreButtons";
+
+/** CTA-blokk: élesben az áruházgombok, előtte a várólista az elsődleges akció. */
+function HeroActions({ centered = false }: { centered?: boolean }) {
+  return (
+    <div className={`bottom-content hero-actions${centered ? " center-button" : ""}`}>
+      <p className="heading-h6 hero-kicker">{storesLive ? hero.downloadLabel : hero.comingSoonLabel}</p>
+      {storesLive ? (
+        <div className="hero-cta-row">
+          <div className="hero-stores">
+            <StoreButtons />
+          </div>
+          <a href="#hogyan-mukodik" className="hero-link">
+            {hero.howLabel}
+          </a>
+        </div>
+      ) : (
+        <>
+          <div className="hero-cta-row">
+            <a href={waitlistHref} className="nav-button hero-primary">
+              {waitlist.label}
+            </a>
+            <a href="#hogyan-mukodik" className="hero-link">
+              {hero.howLabel}
+            </a>
+          </div>
+          <div className="hero-stores hero-stores--soon">
+            <StoreButtons />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function HeroTags() {
+  return (
+    <ul className="hero-tags" aria-label="A FAVO röviden">
+      {hero.tags.map((t) => (
+        <li key={t}>{t}</li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Hero() {
   return (
@@ -12,16 +56,8 @@ export default function Hero() {
             <h1 id="hero-title" className="heading-h1-2">
               {hero.title}
             </h1>
-            <p className="paragrapgh-md-2">{hero.lead}</p>
-            <div className="bottom-content">
-              <h6 className="heading-h6">{hero.downloadLabel}</h6>
-              <div className="banner-button-wrap-2">
-                <StoreButtons />
-                <a href="#hogyan-mukodik" className="parimary-button-2 w-inline-block">
-                  <div>{hero.howLabel}</div>
-                </a>
-              </div>
-            </div>
+            <p className="paragrapgh-md-2 hero-lead">{hero.lead}</p>
+            <HeroActions />
           </div>
           <div className="right-block" />
         </div>
@@ -31,33 +67,27 @@ export default function Hero() {
           <h1 className="heading-h1-2">{hero.title}</h1>
           <img
             src="/images/hero-phone-mobile.webp"
-            alt="A FAVO alkalmazás szavazási képernyője egy telefonon"
+            alt="A FAVO alkalmazás szavazási képernyője egy telefonon – Számít."
             width={720}
             height={834}
             className="image-4"
             fetchPriority="high"
           />
-          <p className="paragrapgh-md-2 center-p">{hero.lead}</p>
-          <div className="bottom-content center-button">
-            <h6 className="heading-h6">{hero.downloadLabel}</h6>
-            <div className="banner-button-wrap-2">
-              <StoreButtons />
-            </div>
-            <a href="#hogyan-mukodik" className="parimary-button-2 w-inline-block">
-              <div>{hero.howLabel}</div>
-            </a>
-          </div>
+          <HeroTags />
+          <p className="paragrapgh-md-2 center-p hero-lead">{hero.lead}</p>
+          <HeroActions centered />
         </div>
       </div>
-      <img
-        className="image"
-        src="/images/hero-phone.webp"
-        alt="A FAVO alkalmazás egy telefonon – Számít. 14+ korhatár, AI moderátor, GDPR-konform, magyar fejlesztés"
-        width={952}
-        height={790}
-        fetchPriority="high"
-        {...rv("slideInRight", 114, 4)}
-      />
+      <div className="image hero-visual" {...rv("slideInRight", 114, 4)}>
+        <img
+          src="/images/hero-phone-clean.webp"
+          alt="A FAVO alkalmazás egy telefonon – Számít."
+          width={952}
+          height={790}
+          fetchPriority="high"
+        />
+        <HeroTags />
+      </div>
     </section>
   );
 }

@@ -30,11 +30,15 @@ export default function MarqueeAndFeatures() {
       </div>
 
       <div className="text-wraper">
-        <h3 className="heading-marquee">
-          <span className="bold">Már </span>
-          <span className="black">{registered.count}</span>
-          <span className="bold"> fiatal regisztrált a</span> bevezető fázisban
-        </h3>
+        {registered.count ? (
+          <p className="heading-marquee">
+            <span className="bold">Már </span>
+            <span className="black">{registered.count}</span>
+            <span className="bold"> fiatal regisztrált a</span> bevezető fázisban
+          </p>
+        ) : (
+          <p className="heading-marquee">{registered.fallback}</p>
+        )}
       </div>
 
       <div className="service-wraper">
@@ -59,7 +63,7 @@ export default function MarqueeAndFeatures() {
                 <div>{useCases.vote.no}</div>
               </div>
               <div className="bottom-content-wrap">
-                <h4 className="heading-sm">{useCases.vote.title}</h4>
+                <h3 className="heading-sm as-h4">{useCases.vote.title}</h3>
                 <p className="paragrapgh-sm">{useCases.vote.text}</p>
               </div>
             </div>
@@ -85,7 +89,7 @@ export default function MarqueeAndFeatures() {
                 </span>
               </div>
               <div className="bottom-content-wrap">
-                <h4 className="heading-sm">{useCases.ask.title}</h4>
+                <h3 className="heading-sm as-h4">{useCases.ask.title}</h3>
                 <p className="paragrapgh-sm">{useCases.ask.text}</p>
               </div>
             </div>
@@ -108,7 +112,7 @@ export default function MarqueeAndFeatures() {
                 className="image-wraper"
               />
               <div className="bottom-content-wrap">
-                <h4 className="heading-sm third-0">{useCases.points.title}</h4>
+                <h3 className="heading-sm third-0 as-h4">{useCases.points.title}</h3>
                 <p className="paragrapgh-sm">{useCases.points.text}</p>
               </div>
             </div>
@@ -135,8 +139,8 @@ export default function MarqueeAndFeatures() {
                     className={`cards-inner-contnet${FEATURE_EXTRA[i] ? " " + FEATURE_EXTRA[i] : ""}`}
                     {...rv("slideInBottom", delay, offset, DESKTOP)}
                   >
-                    <img src={f.icon} alt="" height={42} loading="lazy" />
-                    <h4 className="heading-h4">{f.title}</h4>
+                    <img src={f.icon} alt="" width={f.iconW} height={42} loading="lazy" />
+                    <h3 className="heading-h4 as-h4">{f.title}</h3>
                     <div className={`tag-box-wraper${tagWrapExtra}`}>
                       {f.tags.map((t, j) => (
                         <div

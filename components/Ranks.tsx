@@ -21,8 +21,10 @@ export default function Ranks() {
   const busyRef = useRef(false);
   const timerRef = useRef<number | null>(null);
   const inViewRef = useRef(false);
-  const pausedRef = useRef(false);
+  const pausedRef = useRef(false); // hover / fókusz alatti átmeneti szünet
+  const stoppedRef = useRef(false); // a látogató megállította vagy maga választott
   const [current, setCurrent] = useState(0);
+  const [stopped, setStopped] = useState(false);
 
   const goTo = useCallback((nextIndex: number) => {
     const steps = stepsRef.current;
@@ -60,7 +62,7 @@ export default function Ranks() {
 
   const start = useCallback(() => {
     stop();
-    if (!inViewRef.current || pausedRef.current || document.hidden) return;
+    if (!inViewRef.current || pausedRef.current || stoppedRef.current || document.hidden) return;
     timerRef.current = window.setInterval(() => {
       goTo((indexRef.current + 1) % ranks.families.length);
     }, HOLD_TIME + ROTATION_TIME);
@@ -79,6 +81,12 @@ export default function Ranks() {
         step.style.display = "none";
       }
     });
+
+    // Csökkentett mozgás esetén nincs automatikus lapozás.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      stoppedRef.current = true;
+      setStopped(true);
+    }
 
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -107,6 +115,21 @@ export default function Ranks() {
   const resume = () => {
     pausedRef.current = false;
     start();
+  };
+  const stopAuto = () => {
+    stoppedRef.current = true;
+    setStopped(true);
+    stop();
+  };
+  const toggleAuto = () => {
+    if (stoppedRef.current) {
+      stoppedRef.current = false;
+      setStopped(false);
+      goTo((indexRef.current + 1) % ranks.families.length);
+      start();
+    } else {
+      stopAuto();
+    }
   };
 
   return (
@@ -159,9 +182,7 @@ export default function Ranks() {
                         <RankSymbol symbol={fam.symbol} />
                       </div>
                       <div className="div-block-4">
-                        <h4 className="heading-h4 left">
-                          <strong>{fam.name}</strong>
-                        </h4>
+                        <h3 className="heading-h4 left as-h4">{fam.name}</h3>
                         <ul className="rank-levels" aria-label={`${fam.name}: ${fam.levels.length} szint`}>
                           {fam.levels.map((src, l) => (
                             <li key={src}>
@@ -191,9 +212,28 @@ export default function Ranks() {
                 className={`rank-dot${i === current ? " is-current" : ""}`}
                 aria-label={`Rangcsalád: ${fam.name}`}
                 aria-pressed={i === current}
-                onClick={() => goTo(i)}
+                onClick={() => {
+                  stopAuto();
+                  goTo(i);
+                }}
               />
             ))}
+            <button
+              type="button"
+              className="rank-toggle"
+              aria-label={stopped ? "Automatikus lapozás indítása" : "Automatikus lapozás megállítása"}
+              onClick={toggleAuto}
+            >
+              {stopped ? (
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M3 1.5v9l7-4.5z" fill="currentColor" />
+                </svg>
+              ) : (
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor" />
+                </svg>
+              )}
+            </button>
           </div>
         </div>
       </div>

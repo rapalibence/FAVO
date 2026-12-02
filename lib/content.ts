@@ -15,15 +15,25 @@ export const site = {
   email: "help@favo.life",
   phone: "+36 30 451 9585",
   phoneHref: "tel:+36304519585",
+  // Amíg null, az áruházgombok „Hamarosan” állapotban vannak, és a várólista a fő CTA.
   // TODO: valódi áruházlinkek, ha élesek az alkalmazások
-  appStoreUrl: "#",
-  googlePlayUrl: "#",
+  appStoreUrl: null as string | null,
+  googlePlayUrl: null as string | null,
   social: {
     // TODO: valódi profil-URL-ek
     x: "#",
     instagram: "#",
     youtube: "#",
   },
+};
+
+/** Várólista – amíg nincs hírlevél-szolgáltató bekötve, e-mailben jelentkeznek. */
+export const waitlist = {
+  label: "Értesíts, ha elérhető",
+  title: "Szólunk, amint letölthető",
+  text: "Írj nekünk egy e-mailt, és az elsők között értesítünk, amikor elindul a FAVO.",
+  mailSubject: "Értesítést kérek a FAVO indulásáról",
+  mailBody: "Szia! Szóljatok, kérlek, amikor letölthető a FAVO.",
 };
 
 export const nav = [
@@ -36,9 +46,12 @@ export const nav = [
 
 export const hero = {
   title: "Mondd el a véleményed.",
-  lead: "A FAVO az első magyar szavazó- és véleményplatform, amit a Z és Alfa generációnak terveztünk. Szavazz, indíts kérdést, gyűjts pontokat - biztonságos térben, AI moderátorral.",
+  lead: "A FAVO az első magyar szavazó- és véleményplatform, amit a Z és Alfa generációnak terveztünk. Szavazz, indíts kérdést, gyűjts pontokat – biztonságos térben, AI moderátorral.",
   downloadLabel: "Töltsd le most",
-  howLabel: "hogyan működik? →",
+  comingSoonLabel: "Hamarosan iOS-re és Androidra",
+  howLabel: "Hogyan működik? →",
+  /** A hero kép alatti címkék (korábban a képbe égetve). */
+  tags: ["14+ korhatár", "AI moderátor", "GDPR-konform", "magyar fejlesztés"],
 };
 
 /** A futó szalag kártyái (az eredetin üres fehér helykitöltő kártyák voltak). */
@@ -56,8 +69,9 @@ export const marqueeTopics = [
 ];
 
 export const registered = {
-  // TODO: valós szám a bevezető fázisból
-  count: "X 000+",
+  // TODO: valós szám a bevezető fázisból (pl. "12 000+"). Amíg null, a semleges felirat látszik.
+  count: null as string | null,
+  fallback: "Szavazz arról, ami tényleg érdekel.",
 };
 
 export const useCases = {
@@ -79,23 +93,23 @@ export const useCases = {
 };
 
 export const features = {
-  title: "Egy app, ami segít ha kiváncsi vagy.",
+  title: "Egy app, ami segít, ha kíváncsi vagy.",
   items: [
-    { icon: "/images/icon-palette.svg", title: "Trendi, vizuális felület", tags: ["TikTok-gyors", "Insta-tiszta"] },
-    { icon: "/images/icon-shield.svg", title: "Világszínvonalú AI moderátor", tags: ["semmi káros tartalom"] },
-    { icon: "/images/icon-pin.svg", title: "Lokáció-alapú szavazások", tags: ["a te suliddal", "a te városodról", "a te közösségedben"] },
-    { icon: "/images/icon-trophy.svg", title: "Rangok, jelvények, szórakozás", tags: ["mert a vélemény játék is"] },
-    { icon: "/images/icon-token.svg", title: "FAVO Token", tags: ["a részvételed értéket teremt"] },
+    { icon: "/images/icon-palette.svg", iconW: 45, title: "Trendi, vizuális felület", tags: ["TikTok-gyors", "Insta-tiszta"] },
+    { icon: "/images/icon-shield.svg", iconW: 35, title: "Világszínvonalú AI moderátor", tags: ["semmi káros tartalom"] },
+    { icon: "/images/icon-pin.svg", iconW: 21, title: "Lokáció-alapú szavazások", tags: ["a te suliddal", "a te városodról", "a te közösségedben"] },
+    { icon: "/images/icon-trophy.svg", iconW: 43, title: "Rangok, jelvények, szórakozás", tags: ["mert a vélemény játék is"] },
+    { icon: "/images/icon-token.svg", iconW: 39, title: "FAVO Token", tags: ["a részvételed értéket teremt"] },
   ],
 };
 
 export const steps = {
   title: "Hogyan használd 4 lépésben",
   items: [
-    { title: "Regisztrálj", text: "Email és telefonszám, 30 másodpercben", image: "/images/step-1.webp", alt: "FAVO regisztrációs képernyő e-mail és telefonszám mezővel" },
-    { title: "Hozd létre egyedi FAVOID-dat", text: "Egyedi KYC alapú azonosító mindenkinek csak 1x", image: "/images/step-2.webp", alt: "FAVOID hitelesítési képernyő" },
-    { title: "Csatlakozz csoportokhoz", text: "Iskola, haverok, érdeklődési kör — válaszd ki, ami fontos neked.", image: "/images/step-3.webp", alt: "Érdeklődési körök kiválasztása a FAVO appban" },
-    { title: "Szavazz, indíts szavazást, kapj jutalmat", text: "Minden szavazat pontot ér. Streak-eld napról napra.", image: "/images/step-4.webp", alt: "Szavazási képernyő a FAVO appban" },
+    { title: "Regisztrálj", text: "E-mail-cím és telefonszám, 30 másodperc alatt", image: "/images/step-1.webp", alt: "FAVO regisztrációs képernyő e-mail és telefonszám mezővel" },
+    { title: "Hozd létre egyedi FAVOID-dat", text: "Egyszer igazolod magad, így minden fiók mögött egy valódi ember áll.", image: "/images/step-2.webp", alt: "FAVOID hitelesítési képernyő" },
+    { title: "Csatlakozz csoportokhoz", text: "Iskola, haverok, érdeklődési kör – válaszd ki, ami fontos neked.", image: "/images/step-3.webp", alt: "Érdeklődési körök kiválasztása a FAVO appban" },
+    { title: "Szavazz, indíts szavazást, kapj jutalmat", text: "Minden szavazat pontot ér. Szavazz minden nap, és építsd a sorozatod.", image: "/images/step-4.webp", alt: "Szavazási képernyő a FAVO appban" },
   ],
 };
 
@@ -145,11 +159,11 @@ export const ranks = {
 };
 
 export const safety = {
-  title: "Mi mindent megteszünk, hogy a “FAVOverzum” a lehető legbiztonságosabb legyen",
+  title: "Mi mindent megteszünk, hogy a „FAVOverzum” a lehető legbiztonságosabb legyen",
   items: [
     { card: "/images/safety-card-purple.webp", icon: "/images/safety-smartphone.svg", iconClass: "", title: "Automatizált moderáció 24/7", text: "minden tartalmat valós időben szűrünk" },
-    { card: "/images/safety-card-blue.svg", icon: "/images/safety-storage.webp", iconClass: "_2nd-img", title: "Crypto + distributed szavazási lehetőség", text: "adataid titkosítva, manipulálhatatlanul" },
-    { card: "/images/safety-card-green.svg", icon: "/images/safety-globe.svg", iconClass: "", title: "“Hálózatelmélet” alapú terjedés", text: "csak a lehető legjobb kérdések jutnak el mindenkihez" },
+    { card: "/images/safety-card-blue.svg", icon: "/images/safety-storage.webp", iconClass: "_2nd-img", title: "Titkosított, elosztott szavazás", text: "adataid titkosítva, manipulálhatatlanul" },
+    { card: "/images/safety-card-green.svg", icon: "/images/safety-globe.svg", iconClass: "", title: "„Hálózatelmélet” alapú terjedés", text: "csak a lehető legjobb kérdések jutnak el mindenkihez" },
   ],
 };
 
@@ -160,11 +174,13 @@ export const groups = {
     { image: "/images/group-schools.webp", alt: "Téglaépületes iskola", tags: ["iskoláknak"] },
     { image: "/images/group-cities.webp", alt: "Budapest látképe a Parlamenttel", tags: ["városoknak"] },
   ],
-  cta: "Érdekel a csoport / közösség funkció →",
+  cta: "Érdekel a csoport funkció? Írj nekünk →",
   ctaHref: "mailto:help@favo.life?subject=Csoport%20%2F%20k%C3%B6z%C3%B6ss%C3%A9g%20funkci%C3%B3",
 };
 
 export const testimonials = {
+  // Amíg nincsenek valódi tesztelői vélemények, a blokk rejtve marad.
+  enabled: false,
   title: "Tesztelők mondták",
   // TODO: valódi tesztelői vélemények (az eredetin is helykitöltő szöveg volt)
   items: Array.from({ length: 4 }, () => ({
@@ -209,10 +225,10 @@ export const faq = {
 
 export const cta = {
   title: "Készen állsz, hogy halljanak?",
-  curious: "Te is kiváncsi vagy?",
+  curious: "Te is kíváncsi vagy?",
   newsletterTitle: "Iratkozz fel hírlevelünkre",
   placeholder: "E-mail cím megadása",
-  submit: "feliratkozok",
+  submit: "Feliratkozom",
   submitting: "Küldés…",
   success: "Köszönjük! A beküldés sikeresen megtörtént!",
   error: "Hoppá! Hiba történt az űrlap beküldésekor.",
@@ -226,6 +242,8 @@ export const footer = {
         { label: "Hogyan működik", href: "#hogyan-mukodik" },
         { label: "Letöltés", href: "#letoltes" },
         { label: "Csoportok", href: "#csoportok" },
+        { label: "GYIK", href: "#gyik" },
+        // A "#" linkek addig rejtve maradnak, amíg nincs mögöttük oldal.
         { label: "Roadmap", href: "#" },
       ],
     },

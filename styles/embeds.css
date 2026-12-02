@@ -1032,7 +1032,7 @@
 ========================================================= */
 
 .steps-block-2 .num-2,
-.steps-block-2 .badage-content-2 h4,
+.steps-block-2 .badage-content-2 h3,
 .steps-block-2 .badage-content-2 p,
 .steps-block-2 .badage-button-wraper-2 {
 
@@ -1064,7 +1064,7 @@
    ACTIVE HEADING
 ========================================================= */
 
-.steps-block-2.is-active .badage-content-2 h4 {
+.steps-block-2.is-active .badage-content-2 h3 {
 
   opacity: 1;
 

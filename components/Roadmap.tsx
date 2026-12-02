@@ -63,7 +63,7 @@ function RoadmapGroup() {
               </div>
               <div className={`roadmap_panel-content ${CONTENT[i]}`}>
                 <div className="roadmap_panel-content-header">
-                  <h4 className={`heading-sm bottom-0${i === 3 ? " h4" : ""}`}>{step.title}</h4>
+                  <h3 className={`heading-sm bottom-0 as-h4${i === 3 ? " h4" : ""}`}>{step.title}</h3>
                   <div className="bottom-content-wrap static">
                     <p className="paragrapgh-sm">{step.text}</p>
                   </div>

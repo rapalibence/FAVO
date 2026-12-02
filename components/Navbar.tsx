@@ -6,6 +6,25 @@ import { nav } from "@/lib/content";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [sticky, setSticky] = useState(false);
+  const [current, setCurrent] = useState<string | null>(null);
+
+  // Aktív szekció jelzése a menüben (scrollspy)
+  useEffect(() => {
+    const ids = nav.map((n) => n.href.slice(1));
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    if (!els.length || !("IntersectionObserver" in window)) return;
+    const visible = new Map<string, boolean>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => visible.set(e.target.id, e.isIntersecting));
+        const first = ids.find((id) => visible.get(id));
+        setCurrent(first ?? null);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setSticky(window.scrollY > 100);
@@ -41,7 +60,13 @@ export default function Navbar() {
           </a>
           <nav id="fo-menu" aria-label="Fő navigáció" className="nav-menu w-nav-menu">
             {nav.map((item) => (
-              <a key={item.href} href={item.href} className="nav-link w-nav-link" onClick={close}>
+              <a
+                key={item.href}
+                href={item.href}
+                className={`nav-link w-nav-link${current === item.href.slice(1) ? " is-current" : ""}`}
+                aria-current={current === item.href.slice(1) ? "location" : undefined}
+                onClick={close}
+              >
                 {item.label}
               </a>
             ))}

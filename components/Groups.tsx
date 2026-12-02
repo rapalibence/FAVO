@@ -1,4 +1,4 @@
-import { groups } from "@/lib/content";
+import { groups, testimonials } from "@/lib/content";
 import { rv } from "@/lib/reveal";
 import Testimonials from "./Testimonials";
 
@@ -48,12 +48,18 @@ export default function Groups() {
           ))}
         </div>
         <div className="button-content-wraper">
-          <a href={groups.ctaHref} className="nav-button nav-l w-button">
+          <a href={groups.ctaHref} className="nav-button nav-l w-button groups-cta">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.4L4.6 7H4v.4l8 5.6 8-5.6V7h-.6L12 12.4Z"
+              />
+            </svg>
             {groups.cta}
           </a>
         </div>
       </div>
-      <Testimonials />
+      {testimonials.enabled && <Testimonials />}
     </section>
   );
 }

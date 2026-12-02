@@ -31,7 +31,7 @@ export default function Safety() {
                   loading="lazy"
                 />
                 <div className="bottom-content-wrap _100">
-                  <h4 className="heading-sm">{item.title}</h4>
+                  <h3 className="heading-sm as-h4">{item.title}</h3>
                   <p className="paragrapgh-sm top-20">{item.text}</p>
                 </div>
               </div>

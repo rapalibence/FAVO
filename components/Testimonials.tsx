@@ -14,7 +14,7 @@ function Card({ t }: { t: Item }) {
     <div className="testimonials-slider-wraper">
       <div className="client-content">
         <div className="client-head">
-          <h5 className="heading-h5">{t.name}</h5>
+          <h3 className="heading-h5 as-h5">{t.name}</h3>
           <div className="text-block">{t.age}</div>
         </div>
         <div className="destination">

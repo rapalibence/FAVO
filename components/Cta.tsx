@@ -1,4 +1,5 @@
-import { cta } from "@/lib/content";
+import { cta, waitlist } from "@/lib/content";
+import { newsletterEnabled, waitlistHref } from "@/lib/cta";
 import { rv } from "@/lib/reveal";
 import NewsletterForm from "./NewsletterForm";
 import StoreButtons from "./StoreButtons";
@@ -30,7 +31,21 @@ export default function Cta() {
           </div>
           <div className="right-block-cta">
             <div className="form-wraper">
-              <NewsletterForm />
+              {newsletterEnabled ? (
+                <NewsletterForm />
+              ) : (
+                // Amíg nincs hírlevél-szolgáltató: e-mailes várólista, nem egy mindig hibát adó űrlap.
+                <div className="waitlist-card">
+                  <h3 className="heading-h3">{waitlist.title}</h3>
+                  <p className="waitlist-text">{waitlist.text}</p>
+                  <a href={waitlistHref} className="nav-button waitlist-button">
+                    {waitlist.label}
+                  </a>
+                  <p className="waitlist-note">
+                    Megnyílik a leveleződ, a címzett: <span>help@favo.life</span>
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>

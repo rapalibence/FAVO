@@ -51,9 +51,15 @@ npm run build    # éles build
 - Akadálymentesség: billentyűzettel kezelhető lépések és menü, alt szövegek, „Ugrás a tartalomra” link, `prefers-reduced-motion` támogatás.
 - Teljesítmény: WebP képek, lazy loading, önkiszolgált Figtree betűtípus.
 
+## UX-átvizsgálat (2026-12-02)
+- Az app még nincs az áruházakban: az áruházgombok „Hamarosan” állapotban, a fő CTA az „Értesíts, ha elérhető”. Amíg nincs hírlevél-szolgáltató (`NEWSLETTER_WEBHOOK_URL`), a várólista előre kitöltött e-mailben megy a help@favo.life címre, és a hibát adó űrlap rejtve van. Ha beállítod a webhookot és újratelepítesz, automatikusan visszajön az űrlap. Ha megvannak az áruházlinkek: `site.appStoreUrl` / `site.googlePlayUrl`.
+- Helykitöltők rejtve: tesztelői vélemények (`testimonials.enabled`), „X 000+” (`registered.count`).
+- A lábléc `#`-re mutató linkjei rejtve maradnak, amíg nincs mögöttük oldal.
+- Javítva: vízszintes kilógás 992–1065 px-en, mobilos oldalra billegés, a 4 lépés szövegét kitakaró kép tableten/mobilon, a lusta képek miatti layout-ugrás (a horgonylinkek most pontosan érkeznek), kontraszt (`--blue-strong`), címsor-hierarchia, helyesírás, érintési célok, aktív menüpont, a rang-karusszel megállítható (interakció után magától is megáll).
+
 ## Nyitott tartalmi pontok (TODO a `lib/content.ts`-ben)
 - Regisztrált felhasználók száma („X 000+”)
-- Valódi tesztelői vélemények (most az eredeti helykitöltő szövege)
+- Valódi tesztelői vélemények (addig a blokk rejtve)
 - App Store / Google Play és közösségi linkek
 - Adatvédelem, ÁSZF, Cookie, Rólunk, Blog, Sajtó, Karrier oldalak
-- A hero képbe égetett „14+ korhatár” címke (a kép cseréjével módosítható)
+- Célcsoport-szövegek a 18+ döntéshez igazítva (Z/Alfa generáció, suli, „14+ korhatár” címke – utóbbi már HTML-ben: `hero.tags`)
