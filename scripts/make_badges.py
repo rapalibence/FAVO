@@ -1,5 +1,5 @@
 """FAVO rangjelvények generálása (2026-11-12-i végleges ranglista).
-n# Futtatás: python3 scripts/make_badges.py public/images public/images/favo-mark.svg
+Futtatás: python3 scripts/make_badges.py public/images public/images/favo-mark.svg
 
 Szabályok: nincs római szám és semmilyen szám a jelvényen; a szintet a szikrák /
 lángok / csillagok száma mutatja; nem katonás (nincs szárny, szalag, csík, sáv).
