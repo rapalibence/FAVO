@@ -73,6 +73,8 @@ A listák elemszáma ott rögzített, ahol képek vagy ikonok tartoznak hozzáju
 - **Süti-sáv:** `components/CookieConsent.tsx` (vanilla-cookieconsent v3), magyarul és angolul, egyenrangú „Elfogadom mind” / „Elutasítom” gombbal. A lábléc „Süti-beállítások” gombja újranyitja.
 - Kategóriák → Google-jelek: **Statisztika** = `analytics_storage`, **Marketing** = `ad_storage`, `ad_user_data`, `ad_personalization`. Minden döntésnél `consent_update` dataLayer-esemény megy (`consent_analytics`, `consent_marketing` változókkal) – erre lehet a Meta Pixelt triggerelni a GTM-ben.
 - A GTM-ben: a GA4 a Consent Mode-ot magától követi; a Meta Pixel (és minden nem Google-címke) kapjon „Additional consent: `ad_storage`” beállítást, vagy a `consent_update` eseményre, `consent_marketing = true` feltétellel induljon.
+- **Meta Pixel:** a Pixel-azonosító a tartalomkezelő Beállításaiban (`metaPixelId`). A kód (`components/CookieConsent.tsx`) csak Marketing-hozzájárulás után tölti be, `PageView`-t küld, a várólista-gombra kattintáskor `Lead`-et; visszavonáskor `fbq('consent','revoke')`. **Ne tegyük be a Pixelt a GTM-be is**, különben duplán számol.
+- Várólista-kattintás: `waitlist_click` dataLayer-esemény (a GA4-ben konverziónak jelölhető).
 - A zároló oldalon és a `/keystatic` alatt nincs mérés.
 
 ### Adatvédelmi tájékoztató

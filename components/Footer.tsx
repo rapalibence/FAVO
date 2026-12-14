@@ -3,7 +3,7 @@ import type { Content } from "@/lib/content";
 import { LANG_PATH, PRIVACY_PATH, otherLang } from "@/lib/i18n";
 import { FOOTER_COMPANY, FOOTER_LEGAL, FOOTER_PRODUCT } from "@/lib/structure";
 import { UI } from "@/lib/ui";
-import { CONSENT_TEXT, validGtmId } from "@/lib/consent";
+import { CONSENT_TEXT, validGtmId, validPixelId } from "@/lib/consent";
 import { CookieSettingsButton } from "@/components/CookieConsent";
 
 function Socials({ c }: { c: Content }) {
@@ -139,7 +139,7 @@ export default function Footer({ c, onHome = true, langHref }: { c: Content; onH
                   </a>
                 </Fragment>
               ))}
-              {validGtmId(s.gtmId) && (
+              {(validGtmId(s.gtmId) || validPixelId(s.metaPixelId)) && (
                 <>
                   {legal.length > 0 && (
                     <div className="text-rotate" aria-hidden="true">

@@ -22,7 +22,7 @@ function HeroActions({ c, centered = false }: { c: Content; centered?: boolean }
       ) : (
         <>
           <div className="hero-cta-row">
-            <a href={c.waitlistHref} className="nav-button hero-primary">
+            <a href={c.waitlistHref} className="nav-button hero-primary" data-track="waitlist">
               {waitlist.label}
             </a>
             <a href="#hogyan-mukodik" className="hero-link">

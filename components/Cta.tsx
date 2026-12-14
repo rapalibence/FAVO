@@ -39,7 +39,7 @@ export default function Cta({ c }: { c: Content }) {
                 <div className="waitlist-card">
                   <h3 className="heading-h3">{waitlist.title}</h3>
                   <p className="waitlist-text">{waitlist.text}</p>
-                  <a href={c.waitlistHref} className="nav-button waitlist-button">
+                  <a href={c.waitlistHref} className="nav-button waitlist-button" data-track="waitlist">
                     {waitlist.label}
                   </a>
                   <p className="waitlist-note">

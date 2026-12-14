@@ -289,6 +289,11 @@ export default config({
           description: "GTM-XXXXXXX formátum. Üresen hagyva nincs mérés és nincs süti-sáv.",
           validation: { pattern: { regex: /^(GTM-[A-Z0-9]{4,12})?$/, message: "GTM-XXXXXXX formátum, vagy üres." } },
         }),
+        metaPixelId: fields.text({
+          label: "Meta Pixel azonosító",
+          description: "Csak számok (Meta Eseménykezelő → Adatforrások → Pixel azonosító). Csak marketing-hozzájárulás után töltődik be. Üresen: nincs Meta Pixel.",
+          validation: { pattern: { regex: /^(\d{10,20})?$/, message: "10–20 számjegy, vagy üres." } },
+        }),
       },
     }),
   },

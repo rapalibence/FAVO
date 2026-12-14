@@ -3,7 +3,7 @@ import { Figtree } from "next/font/google";
 import { getContent } from "@/lib/content";
 import { LANG_PATH, LANGS, OG_LOCALE, PRIVACY_PATH, type Lang } from "@/lib/i18n";
 import { isIndexable, siteUrl } from "@/lib/siteUrl";
-import { gtmBootstrap, validGtmId } from "@/lib/consent";
+import { gtmBootstrap, validGtmId, validPixelId } from "@/lib/consent";
 import CookieConsent from "@/components/CookieConsent";
 import "vanilla-cookieconsent/dist/cookieconsent.css";
 import "@/styles/webflow.css";
@@ -78,6 +78,7 @@ export function SiteShell({ lang, children }: { lang: Lang; children: React.Reac
     slogan: copy.hero.title,
   };
   const gtmId = validGtmId(settings.gtmId);
+  const pixelId = validPixelId(settings.metaPixelId);
   return (
     <html lang={lang} className={figtree.variable} suppressHydrationWarning>
       <head>
@@ -94,7 +95,14 @@ export function SiteShell({ lang, children }: { lang: Lang; children: React.Reac
       </head>
       <body className="body">
         {children}
-        {gtmId && <CookieConsent lang={lang} email={settings.email} privacyHref={settings.links.privacy || PRIVACY_PATH[lang]} />}
+        {(gtmId || pixelId) && (
+          <CookieConsent
+            lang={lang}
+            email={settings.email}
+            privacyHref={settings.links.privacy || PRIVACY_PATH[lang]}
+            metaPixelId={pixelId}
+          />
+        )}
       </body>
     </html>
   );

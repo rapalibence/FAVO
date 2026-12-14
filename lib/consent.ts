@@ -1,5 +1,11 @@
 import type { Lang } from "@/lib/i18n";
 
+/** Csak számokból álló Meta Pixel-azonosító fogadható el (a tartalomkezelőből jön). */
+export function validPixelId(id: string | undefined): string | null {
+  const value = id?.trim();
+  return value && /^\d{10,20}$/.test(value) ? value : null;
+}
+
 /** Csak érvényes GTM-azonosító kerülhet a <head>-be (a tartalomkezelőből jön). */
 export function validGtmId(id: string | undefined): string | null {
   const value = id?.trim().toUpperCase();

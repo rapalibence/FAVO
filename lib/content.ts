@@ -103,6 +103,7 @@ export type Settings = {
     cookies: string;
   };
   gtmId: string;
+  metaPixelId: string;
 };
 
 const COPY: Record<Lang, Copy> = { hu, en };
