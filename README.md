@@ -111,7 +111,7 @@ A listák elemszáma ott rögzített, ahol képek vagy ikonok tartoznak hozzáju
 - Teljesítmény: WebP képek, lazy loading, önkiszolgált Figtree betűtípus.
 
 ## UX-átvizsgálat (2026-12-02)
-- Az app még nincs az áruházakban: az áruházgombok „Hamarosan” állapotban, a fő CTA az „Értesíts, ha elérhető”. Amíg nincs hírlevél-szolgáltató (`NEWSLETTER_WEBHOOK_URL`), a várólista előre kitöltött e-mailben megy a help@favo.life címre, és a hibát adó űrlap rejtve van. Ha beállítod a webhookot és újratelepítesz, automatikusan visszajön az űrlap. Ha megvannak az áruházlinkek, a Beállításokban kell megadni őket.
+- Az app még nincs az áruházakban: az áruházgombok „Hamarosan” állapotban, a fő CTA az „Értesíts, ha elérhető”. Amíg nincs hírlevél-szolgáltató (`NEWSLETTER_WEBHOOK_URL`), a várólista előre kitöltött e-mailben megy a help@favo.hu címre, és a hibát adó űrlap rejtve van. Ha beállítod a webhookot és újratelepítesz, automatikusan visszajön az űrlap. Ha megvannak az áruházlinkek, a Beállításokban kell megadni őket.
 - Helykitöltők rejtve: tesztelői vélemények (Beállítások → kapcsoló), „X 000+” (Beállítások → regisztráltak száma).
 - A lábléc linkjei rejtve maradnak, amíg a Beállításokban nincs megadva a címük.
 - Javítva: vízszintes kilógás 992–1065 px-en, mobilos oldalra billegés, a 4 lépés szövegét kitakaró kép tableten/mobilon, a lusta képek miatti layout-ugrás (a horgonylinkek most pontosan érkeznek), kontraszt (`--blue-strong`), címsor-hierarchia, helyesírás, érintési célok, aktív menüpont, a rang-karusszel megállítható (interakció után magától is megáll).
