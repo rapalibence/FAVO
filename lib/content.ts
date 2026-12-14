@@ -10,7 +10,7 @@ export const site = {
   name: "FAVO",
   title: "FAVO – Mondd el a véleményed.",
   description:
-    "A FAVO az első magyar szavazó- és véleményplatform. Szavazz, indíts kérdést, gyűjts pontokat – biztonságos térben, AI moderátorral.",
+    "A FAVO az első magyar szavazó- és véleményplatform. Szavazz, indíts kérdést, gyűjts pontokat – biztonságos térben, automatizált moderációval.",
   tagline: "The curious app",
   email: "help@favo.life",
   phone: "+36 30 451 9585",
@@ -46,7 +46,7 @@ export const nav = [
 
 export const hero = {
   title: "Mondd el a véleményed.",
-  lead: "A FAVO az első magyar szavazó- és véleményplatform, amit a Z és Alfa generációnak terveztünk. Szavazz, indíts kérdést, gyűjts pontokat – biztonságos térben, AI moderátorral.",
+  lead: "A FAVO az első magyar szavazó- és véleményplatform, amit a Z és Alfa generációnak terveztünk. Szavazz, indíts kérdést, gyűjts pontokat – biztonságos térben, automatizált moderációval.",
   downloadLabel: "Töltsd le most",
   comingSoonLabel: "Hamarosan iOS-re és Androidra",
   howLabel: "Hogyan működik? →",
@@ -96,7 +96,7 @@ export const features = {
   title: "Egy app, ami segít, ha kíváncsi vagy.",
   items: [
     { icon: "/images/icon-palette.svg", iconW: 45, title: "Trendi, vizuális felület", tags: ["TikTok-gyors", "Insta-tiszta"] },
-    { icon: "/images/icon-shield.svg", iconW: 35, title: "Világszínvonalú AI moderátor", tags: ["semmi káros tartalom"] },
+    { icon: "/images/icon-shield.svg", iconW: 35, title: "Világszínvonalú automatizált moderáció", tags: ["semmi káros tartalom"] },
     { icon: "/images/icon-pin.svg", iconW: 21, title: "Lokáció-alapú szavazások", tags: ["a te suliddal", "a te városodról", "a te közösségedben"] },
     { icon: "/images/icon-trophy.svg", iconW: 43, title: "Rangok, jelvények, szórakozás", tags: ["mert a vélemény játék is"] },
     { icon: "/images/icon-token.svg", iconW: 39, title: "FAVO Token", tags: ["a részvételed értéket teremt"] },
@@ -198,7 +198,7 @@ export const faq = {
   items: [
     {
       q: "Mi az a FAVO?",
-      a: "A FAVO az első magyar szavazó- és véleményplatform. Szavazhatsz bármiről, saját kérdést indíthatsz, és minden aktivitásért pontot gyűjtesz – biztonságos térben, AI moderátorral.",
+      a: "A FAVO az első magyar szavazó- és véleményplatform. Szavazhatsz bármiről, saját kérdést indíthatsz, és minden aktivitásért pontot gyűjtesz – biztonságos térben, automatizált moderációval.",
     },
     {
       q: "Hogyan tudok regisztrálni?",
@@ -210,7 +210,7 @@ export const faq = {
     },
     {
       q: "Mennyire biztonságos a FAVO?",
-      a: "Minden tartalmat valós időben, 24/7 szűr az automatizált AI moderáció. Az adataid titkosítva vannak, a szavazás pedig crypto- és elosztott technológiával manipulálhatatlan.",
+      a: "Minden tartalmat valós időben, 24/7 szűr az automatizált moderáció. Az adataid titkosítva vannak, a szavazás pedig crypto- és elosztott technológiával manipulálhatatlan.",
     },
     {
       q: "Milyen csoportokat hozhatok létre?",
