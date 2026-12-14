@@ -64,6 +64,13 @@ A listák elemszáma ott rögzített, ahol képek vagy ikonok tartoznak hozzáju
 | `NEXT_PUBLIC_SITE_URL` | Kanonikus domain, pl. `https://www.favo.hu`. **Amíg nincs beállítva, az oldal `noindex`**, hogy a félkész tartalom ne kerüljön a keresőkbe. |
 | `NEWSLETTER_WEBHOOK_URL` | Ide továbbítja a hírlevél-feliratkozásokat (Make / Zapier / n8n / Brevo / Supabase Edge Function). Amíg nincs beállítva, az űrlap helyett e-mailes várólista látszik. |
 | `KEYSTATIC_*`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | A tartalomkezelő éles GitHub-belépése (lásd fent). |
+| `SITE_PASSWORD` | **Jelszavas „Fejlesztés alatt” zár.** Ha be van állítva, minden oldalon a zároló oldal jelenik meg, amíg a látogató meg nem adja ezt a jelszót. A belépés 30 napig él; jelszócsere után mindenkinek újra be kell lépnie. Törlés + redeploy = az oldal újra nyilvános. |
+
+### Jelszavas zár (`SITE_PASSWORD`)
+
+- Kód: `proxy.ts` (kapuőr), `app/(lock)/fejlesztes-alatt` (zároló oldal), `app/api/belepes` (jelszó-ellenőrzés), `lib/previewLock.ts`.
+- A zár alól kivétel: statikus fájlok (képek, `og.jpg`, `robots.txt`, `sitemap.xml`), `/api/*` és a `/keystatic` tartalomkezelő (azt a GitHub-belépés védi).
+- A jelszó csak a Vercelben van, a repóban soha (a repó nyilvános). Bekapcsolás/kikapcsolás után **redeploy** kell.
 
 ## Mi változott az eredetihez képest
 
