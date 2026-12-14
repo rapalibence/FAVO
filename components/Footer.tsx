@@ -1,25 +1,26 @@
 import { Fragment } from "react";
-import { footer, site } from "@/lib/content";
+import type { Content } from "@/lib/content";
+import { LANG_PATH, otherLang } from "@/lib/i18n";
+import { FOOTER_COMPANY, FOOTER_LEGAL, FOOTER_PRODUCT } from "@/lib/structure";
+import { UI } from "@/lib/ui";
 
-const live = (href: string) => href !== "#";
-const hasSocial = Object.values(site.social).some(live);
-
-function Socials() {
-  if (!hasSocial) return null;
+function Socials({ c }: { c: Content }) {
+  const ui = UI[c.lang];
+  const { x, instagram, youtube } = c.settings.social;
   return (
     <>
-      {live(site.social.x) && (
-        <a href={site.social.x} className="social-icon w-inline-block" aria-label="FAVO az X-en">
+      {x && (
+        <a href={x} className="social-icon w-inline-block" aria-label={ui.socialX}>
           <img src="/images/social-x.svg" alt="" width={26} height={24} loading="lazy" />
         </a>
       )}
-      {live(site.social.instagram) && (
-        <a href={site.social.instagram} className="social-icon w-inline-block" aria-label="FAVO az Instagramon">
+      {instagram && (
+        <a href={instagram} className="social-icon w-inline-block" aria-label={ui.socialInstagram}>
           <img src="/images/social-instagram.svg" alt="" width={24} height={24} loading="lazy" />
         </a>
       )}
-      {live(site.social.youtube) && (
-        <a href={site.social.youtube} className="social-icon w-inline-block" aria-label="FAVO a YouTube-on">
+      {youtube && (
+        <a href={youtube} className="social-icon w-inline-block" aria-label={ui.socialYoutube}>
           <img src="/images/social-youtube.svg" alt="" width={24} height={24} loading="lazy" />
         </a>
       )}
@@ -27,15 +28,50 @@ function Socials() {
   );
 }
 
-export default function Footer() {
-  const columns = footer.columns
-    .map((c) => ({ ...c, links: c.links.filter((l) => live(l.href)) }))
-    .filter((c) => c.links.length > 0);
-  const legal = footer.legal.filter((l) => live(l.href));
+/** Nyelvváltó doboz – az eredeti Webflow-terv „HU” doboza, most működő linkként. */
+function LangBox({ c, className }: { c: Content; className: string }) {
+  const other = otherLang(c.lang);
+  const ui = UI[c.lang];
+  return (
+    <a href={LANG_PATH[other]} hrefLang={other} lang={other} className={`lang ${className}`} aria-label={ui.langSwitch.label}>
+      <span className="lang-code">{ui.langSwitch.code}</span>
+    </a>
+  );
+}
+
+export default function Footer({ c }: { c: Content }) {
+  const { footer, misc } = c.copy;
+  const s = c.settings;
+  const hasSocial = Boolean(s.social.x || s.social.instagram || s.social.youtube);
+
+  // Üres link = még nincs mögötte oldal, ezért rejtve marad.
+  const product = FOOTER_PRODUCT.map((l) => ({
+    label: footer.links[l.key],
+    href: "href" in l ? l.href : s.links[l.setting],
+  })).filter((l) => l.href);
+  const company = FOOTER_COMPANY.map((key) => ({ label: footer.links[key], href: s.links[key] })).filter((l) => l.href);
+  const columns = [
+    { title: footer.productTitle, links: product },
+    { title: footer.companyTitle, links: company },
+  ].filter((col) => col.links.length > 0);
+  const legal = FOOTER_LEGAL.map((key) => ({ label: footer.legal[key], href: s.links[key] })).filter((l) => l.href);
+
+  const contact = (
+    <>
+      <div className="title-small">{misc.contactTitle}</div>
+      <a href={c.phoneHref} className="footer-link">
+        {s.phone}
+      </a>
+      <a href={c.contactHref} className="footer-link">
+        {s.email}
+      </a>
+    </>
+  );
+
   return (
     <footer className="footer-dark">
       <div className="footer-content-block">
-        <a href="#top" aria-label="FAVO – vissza az oldal tetejére" className="footer-brand w-inline-block w--current">
+        <a href="#top" aria-label={UI[c.lang].backToTop} className="footer-brand w-inline-block w--current">
           <img src="/images/favo-wordmark-footer.webp" alt="FAVO" width={7020} height={1730} loading="lazy" className="image-3" />
         </a>
         <div className="container">
@@ -56,37 +92,25 @@ export default function Footer() {
                 </div>
               ))}
               <div id="w-node-fa4e5e10-0b83-a20b-4aba-d36b1a29f65c-55230373" className="footer-block third">
-                <div className="title-small">Kapcsolat</div>
-                <a href={site.phoneHref} className="footer-link">
-                  {site.phone}
-                </a>
-                <a href={`mailto:${site.email}?subject=Kapcsolatfelv%C3%A9tel`} className="footer-link">
-                  {site.email}
-                </a>
-                {hasSocial && (
-                  <div className="social-icon-wraper">
-                    <Socials />
-                  </div>
-                )}
+                {contact}
+                <div className="social-icon-wraper">
+                  {hasSocial && <Socials c={c} />}
+                  <LangBox c={c} className="hidden-mob" />
+                </div>
               </div>
             </div>
           </div>
         </div>
         <div className="footer-block show-mob">
-          <div className="title-small">Kapcsolat</div>
-          <a href={site.phoneHref} className="footer-link">
-            {site.phone}
-          </a>
-          <a href={`mailto:${site.email}?subject=Kapcsolatfelv%C3%A9tel`} className="footer-link">
-            {site.email}
-          </a>
-          {hasSocial && (
-            <div className="social-icon-wraper">
+          {contact}
+          <div className="social-icon-wraper">
+            {hasSocial && (
               <div className="div-block-3">
-                <Socials />
+                <Socials c={c} />
               </div>
-            </div>
-          )}
+            )}
+            <LangBox c={c} className="hidden-mob" />
+          </div>
         </div>
       </div>
       <div className="copyright">
@@ -109,6 +133,7 @@ export default function Footer() {
                 </Fragment>
               ))}
             </div>
+            <LangBox c={c} className="hidden-desktop" />
           </div>
         </div>
       </div>

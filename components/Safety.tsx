@@ -1,5 +1,6 @@
-import { safety } from "@/lib/content";
+import type { Copy } from "@/lib/content";
 import { rv, type Breakpoint } from "@/lib/reveal";
+import { SAFETY_ITEMS } from "@/lib/structure";
 
 const DESKTOP: Breakpoint[] = ["main", "medium"];
 const SAFETY_RV: [number, number][] = [
@@ -8,7 +9,7 @@ const SAFETY_RV: [number, number][] = [
   [305, 18],
 ];
 
-export default function Safety() {
+export default function Safety({ safety }: { safety: Copy["safety"] }) {
   return (
     <section id="biztonsag" className="section-steps" aria-labelledby="biztonsag-title">
       <div className="container">
@@ -18,8 +19,10 @@ export default function Safety() {
           </h2>
         </div>
         <div className="box-content">
-          {safety.items.map((item, i) => (
-            <div key={item.title} className="box-content-first" {...rv("slideInBottom", SAFETY_RV[i][0], SAFETY_RV[i][1], DESKTOP)}>
+          {safety.items.map((text, i) => {
+            const item = { ...SAFETY_ITEMS[i], ...text };
+            return (
+            <div key={i} className="box-content-first" {...rv("slideInBottom", SAFETY_RV[i][0], SAFETY_RV[i][1], DESKTOP)}>
               <div className="contnet-wraper">
                 <img className="image-2" src={item.card} alt="" width={272} height={435} loading="lazy" />
                 <img
@@ -36,7 +39,8 @@ export default function Safety() {
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

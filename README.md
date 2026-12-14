@@ -15,21 +15,55 @@ npm run build    # éles build
 
 | Útvonal | Tartalom |
 | --- | --- |
-| `lib/content.ts` | **Minden szöveg és adat** (menü, szekciók, rangok, GYIK, lábléc, linkek). Szövegcseréhez elég ezt szerkeszteni. |
-| `components/` | Szekciók: `Hero`, `MarqueeAndFeatures`, `Roadmap` (4 lépés), `Ranks` (rang-karusszel), `Safety`, `Groups` + `Testimonials`, `Faq`, `Cta` + `NewsletterForm`, `Footer`, `Navbar` |
+| `content/hu.json`, `content/en.json` | **Az oldal összes látható szövege** nyelvenként (ugyanaz a szerkezet). A tartalomkezelőből (`/keystatic`) szerkeszthető. |
+| `content/settings.json` | Nyelvtől független beállítások: e-mail, telefon, áruházlinkek, regisztráltak száma, tesztelői blokk kapcsolója, közösségi és jogi linkek. Üres érték = rejtve. |
+| `lib/structure.ts` | Szerkezeti adatok: menühorgonyok, ikonok, képek, rangjelvények (a szövegek ugyanebben a sorrendben tartoznak hozzájuk). |
+| `lib/ui.ts` | Akadálymentességi feliratok (aria-label, alt) nyelvenként. |
+| `lib/content.ts` | Típusok és a `getContent(lang)` összerakó. |
+| `app/(hu)/`, `app/(en)/en/` | A magyar (`/`) és az angol (`/en`) oldal, saját `<html lang>`-gal (két root layout). |
+| `components/SiteShell.tsx` | Közös metaadatok (hreflang, Open Graph nyelvenként: `public/og.jpg`, `public/og-en.jpg`), betűtípus, JSON-LD. |
+| `keystatic.config.ts`, `app/keystatic/`, `app/api/keystatic/` | A tartalomkezelő. |
+| `components/` | Szekciók: `Hero`, `MarqueeAndFeatures`, `Roadmap` (4 lépés), `Ranks` (rang-karusszel), `Safety`, `Groups` + `Testimonials`, `Faq`, `Cta` + `NewsletterForm`, `Footer`, `Navbar`; az egész oldal: `Landing`. |
 | `styles/webflow.css` | Az eredeti Webflow stíluslap (azonos osztálynevek → azonos kinézet) |
-| `styles/embeds.css` | Az eredeti oldal egyedi CSS-blokkjai (futószalag, 4 lépés, rang-animáció) |
+| `styles/embeds.css` | Az eredeti oldal egyedi CSS-blokkjai (futószalag, 4 lépés, rang-animáció, menüsáv, lebegő elemek) |
 | `styles/site.css` | Saját kiegészítések és javítások |
-| `lib/reveal.ts` + `components/RevealObserver.tsx` | Görgetésre beúszó animációk – az eredeti Webflow IX2 paraméterekkel (1000 ms, outQuart, egyedi késleltetések) |
+| `lib/reveal.ts` + `components/RevealObserver.tsx` | Görgetésre beúszó animációk – az eredeti Webflow IX2 paraméterekkel |
+| `lib/heroWord.ts` | A hero kép „Számít.” / „It counts.” felirata (SVG, hosszabb szövegnél automatikusan kisebb betű) |
 | `app/api/subscribe/route.ts` | Hírlevél-feliratkozás végpont |
-| `public/images/` | Optimalizált képek (WebP; ~19 MB → ~1,5 MB) |
+
+## Tartalomkezelő (Keystatic)
+
+Felület: **`/keystatic`** (pl. https://www.favo.hu/keystatic). Három lap: *Magyar oldal*, *English page*, *Beállítások*.
+Mentéskor a változás commitként bekerül a GitHub-repóba, és a Vercel 1–2 perc alatt kiteszi.
+
+- **Helyben** (`npm run dev` → http://localhost:3000/keystatic) belépés nélkül, közvetlenül a `content/` fájlokat írja.
+- **Élesben** GitHub-belépéssel működik. Amíg nincs beállítva, a `/keystatic` csak egy tájékoztatót mutat, az API pedig 404-et ad.
+
+### Élesítés (egyszeri beállítás)
+
+1. **GitHub App** (a `rapalibence` fiókban): GitHub → Settings → Developer settings → GitHub Apps → *New GitHub App*
+   - Name: pl. `FAVO Keystatic` · Homepage URL: `https://www.favo.hu/keystatic`
+   - Callback URL: `https://www.favo.hu/api/keystatic/github/oauth/callback`
+   - ☑ *Request user authorization (OAuth) during installation*
+   - Webhook: kikapcsolva
+   - Repository permissions: **Contents: Read and write**, **Metadata: Read-only**, **Pull requests: Read-only**
+   - Létrehozás után: *Generate a new client secret*, majd *Install App* → csak a `rapalibence/FAVO` repó.
+2. **Vercel** (favo projekt → Settings → Environment Variables, Production):
+   - `KEYSTATIC_GITHUB_CLIENT_ID` – a GitHub App *Client ID*-ja
+   - `KEYSTATIC_GITHUB_CLIENT_SECRET` – a generált client secret
+   - `KEYSTATIC_SECRET` – hosszú véletlen szöveg (pl. `openssl rand -hex 32`)
+   - `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` – a GitHub App URL-beli neve (pl. `favo-keystatic`)
+3. **Redeploy**, majd https://www.favo.hu/keystatic → *Sign in with GitHub*. Szerkeszteni az tud, akinek írási joga van a repóhoz.
+
+A listák elemszáma ott rögzített, ahol képek vagy ikonok tartoznak hozzájuk (4 címke, 5 funkciókártya, 4 lépés, 5 rangcsalád, 3 biztonsági kártya, 3 csoportkép).
 
 ## Környezeti változók (Vercel → Settings → Environment Variables)
 
 | Változó | Mire jó |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Kanonikus domain, pl. `https://favo.hu`. **Amíg nincs beállítva, az oldal `noindex`**, hogy a helykitöltős tartalom ne kerüljön a keresőkbe. |
-| `NEWSLETTER_WEBHOOK_URL` | Ide továbbítja a hírlevél-feliratkozásokat (Make / Zapier / n8n / Brevo / Supabase Edge Function). Nélküle az űrlap hibaüzenetet ad – szándékosan, hogy senki ne kapjon hamis visszaigazolást. |
+| `NEXT_PUBLIC_SITE_URL` | Kanonikus domain, pl. `https://www.favo.hu`. **Amíg nincs beállítva, az oldal `noindex`**, hogy a félkész tartalom ne kerüljön a keresőkbe. |
+| `NEWSLETTER_WEBHOOK_URL` | Ide továbbítja a hírlevél-feliratkozásokat (Make / Zapier / n8n / Brevo / Supabase Edge Function). Amíg nincs beállítva, az űrlap helyett e-mailes várólista látszik. |
+| `KEYSTATIC_*`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | A tartalomkezelő éles GitHub-belépése (lásd fent). |
 
 ## Mi változott az eredetihez képest
 
@@ -42,22 +76,28 @@ npm run build    # éles build
 - A Webflow-űrlap helyett saját feliratkozási végpont (validálás, spamcsapda).
 
 **Fejlesztések**
-- Sticky, áttetsző menü görgetéskor (az eredeti szkript ezt előkészítette, de CSS nem tartozott hozzá).
+- Ragadós menü görgetéskor (az eredeti embed kinézetével, de `position: sticky`, így a tartalom nem ugrik).
 - Rang-karusszel: rangcsaládonként lapoz, alatta a szintek jelvényei; kattintható jelölők, szünet egérrel/fókusszal.
 - Tesztelői slider: húzással/swipe-pal is léptethető.
-- A futószalag üres fehér kártyái helyett témacímkék (`lib/content.ts` → `marqueeTopics`).
+- A futószalag üres fehér kártyái helyett témacímkék (`marqueeTopics`).
 - CTA: a drótváz-helykitöltő helyett az app ikonja.
-- SEO: magyar `lang`, meta + Open Graph kép, JSON-LD (Organization, FAQPage), sitemap, robots, valódi FAVO favicon.
+- SEO: nyelvenkénti `lang` és hreflang, meta + Open Graph kép, JSON-LD (Organization, FAQPage), sitemap, robots, valódi FAVO favicon.
 - Akadálymentesség: billentyűzettel kezelhető lépések és menü, alt szövegek, „Ugrás a tartalomra” link, `prefers-reduced-motion` támogatás.
 - Teljesítmény: WebP képek, lazy loading, önkiszolgált Figtree betűtípus.
 
 ## UX-átvizsgálat (2026-12-02)
-- Az app még nincs az áruházakban: az áruházgombok „Hamarosan” állapotban, a fő CTA az „Értesíts, ha elérhető”. Amíg nincs hírlevél-szolgáltató (`NEWSLETTER_WEBHOOK_URL`), a várólista előre kitöltött e-mailben megy a help@favo.life címre, és a hibát adó űrlap rejtve van. Ha beállítod a webhookot és újratelepítesz, automatikusan visszajön az űrlap. Ha megvannak az áruházlinkek: `site.appStoreUrl` / `site.googlePlayUrl`.
-- Helykitöltők rejtve: tesztelői vélemények (`testimonials.enabled`), „X 000+” (`registered.count`).
-- A lábléc `#`-re mutató linkjei rejtve maradnak, amíg nincs mögöttük oldal.
+- Az app még nincs az áruházakban: az áruházgombok „Hamarosan” állapotban, a fő CTA az „Értesíts, ha elérhető”. Amíg nincs hírlevél-szolgáltató (`NEWSLETTER_WEBHOOK_URL`), a várólista előre kitöltött e-mailben megy a help@favo.life címre, és a hibát adó űrlap rejtve van. Ha beállítod a webhookot és újratelepítesz, automatikusan visszajön az űrlap. Ha megvannak az áruházlinkek, a Beállításokban kell megadni őket.
+- Helykitöltők rejtve: tesztelői vélemények (Beállítások → kapcsoló), „X 000+” (Beállítások → regisztráltak száma).
+- A lábléc linkjei rejtve maradnak, amíg a Beállításokban nincs megadva a címük.
 - Javítva: vízszintes kilógás 992–1065 px-en, mobilos oldalra billegés, a 4 lépés szövegét kitakaró kép tableten/mobilon, a lusta képek miatti layout-ugrás (a horgonylinkek most pontosan érkeznek), kontraszt (`--blue-strong`), címsor-hierarchia, helyesírás, érintési célok, aktív menüpont, a rang-karusszel megállítható (interakció után magától is megáll).
 
-## Nyitott tartalmi pontok (TODO a `lib/content.ts`-ben)
+## Kétnyelvűség (2026-12)
+- Magyar: `/`, angol: `/en`. Nyelvváltó a menüben és a láblécben (az eredeti terv „HU” dobozának helyén).
+- `hreflang` (hu, en, x-default), nyelvenkénti `<html lang>`, Open Graph locale és megosztási kép, sitemap mindkét URL-lel.
+- A hero kép „Számít.” felirata a képből szöveggé vált (`lib/heroWord.ts`), így fordítható.
+- Az app képernyőképei (4 lépés, hero) magyar felületet mutatnak – az app nyelve magyar.
+
+## Nyitott tartalmi pontok (a tartalomkezelő Beállítások lapján)
 - Regisztrált felhasználók száma („X 000+”)
 - Valódi tesztelői vélemények (addig a blokk rejtve)
 - App Store / Google Play és közösségi linkek

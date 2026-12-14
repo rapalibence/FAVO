@@ -1,0 +1,71 @@
+import type { Lang } from "./i18n";
+
+/**
+ * Akadálymentességi és egyéb, a látogató számára nem látható feliratok
+ * (aria-label, alt szöveg). A látható szövegek a content/*.json fájlokban
+ * vannak, és a tartalomkezelőből szerkeszthetők.
+ */
+export const UI = {
+  hu: {
+    backToTop: "FAVO – vissza az oldal tetejére",
+    mainNav: "Fő navigáció",
+    menuOpen: "Menü megnyitása",
+    menuClose: "Menü bezárása",
+    heroTags: "A FAVO röviden",
+    heroImageAlt: "A FAVO alkalmazás egy telefonon",
+    heroMobileImageAlt: "A FAVO alkalmazás szavazási képernyője egy telefonon",
+    marqueeSection: "A FAVO bemutatása",
+    legendBadgeAlt: "Legenda rang jelvénye",
+    stepsTablist: "A FAVO használatának 4 lépése",
+    step: (n: number, title: string) => `${n}. lépés: ${title}`,
+    rankBadge: (name: string) => `${name} rang jelvénye`,
+    rankLevels: (name: string, n: number) => `${name}: ${n} szint`,
+    rankLevel: (name: string, l: number) => `${name}, ${l}. szint`,
+    rankPick: "Rang kiválasztása",
+    rankFamily: (name: string) => `Rangcsalád: ${name}`,
+    autoStart: "Automatikus lapozás indítása",
+    autoStop: "Automatikus lapozás megállítása",
+    ctaIconAlt: "FAVO alkalmazásikon",
+    emailLabel: "E-mail cím",
+    appStore: "Letöltés az App Store-ból",
+    googlePlay: "Letöltés a Google Playről",
+    soon: (label: string) => `${label} – hamarosan`,
+    socialX: "FAVO az X-en",
+    socialInstagram: "FAVO az Instagramon",
+    socialYoutube: "FAVO a YouTube-on",
+    testimonialsPhoneAlt: "A FAVO regisztrációs képernyője telefonon",
+    langSwitch: { code: "EN", label: "English version" },
+  },
+  en: {
+    backToTop: "FAVO – back to the top of the page",
+    mainNav: "Main navigation",
+    menuOpen: "Open menu",
+    menuClose: "Close menu",
+    heroTags: "FAVO at a glance",
+    heroImageAlt: "The FAVO app on a phone",
+    heroMobileImageAlt: "The FAVO voting screen on a phone",
+    marqueeSection: "About FAVO",
+    legendBadgeAlt: "Legend rank badge",
+    stepsTablist: "Using FAVO in 4 steps",
+    step: (n: number, title: string) => `Step ${n}: ${title}`,
+    rankBadge: (name: string) => `${name} rank badge`,
+    rankLevels: (name: string, n: number) => `${name}: ${n} ${n === 1 ? "level" : "levels"}`,
+    rankLevel: (name: string, l: number) => `${name}, level ${l}`,
+    rankPick: "Choose a rank",
+    rankFamily: (name: string) => `Rank family: ${name}`,
+    autoStart: "Start automatic rotation",
+    autoStop: "Stop automatic rotation",
+    ctaIconAlt: "FAVO app icon",
+    emailLabel: "Email address",
+    appStore: "Download on the App Store",
+    googlePlay: "Get it on Google Play",
+    soon: (label: string) => `${label} – coming soon`,
+    socialX: "FAVO on X",
+    socialInstagram: "FAVO on Instagram",
+    socialYoutube: "FAVO on YouTube",
+    testimonialsPhoneAlt: "The FAVO sign-up screen on a phone",
+    langSwitch: { code: "HU", label: "Magyar változat" },
+  },
+} satisfies Record<Lang, unknown>;
+
+export type Ui = (typeof UI)["hu"];

@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
-import { testimonials } from "@/lib/content";
+import type { Copy } from "@/lib/content";
+import type { Lang } from "@/lib/i18n";
 import { rv } from "@/lib/reveal";
+import { UI } from "@/lib/ui";
 
-type Item = (typeof testimonials.items)[number];
+type Item = Copy["testimonials"]["items"][number];
 
 const DELAY = 8000;
 const DURATION = 500;
@@ -31,8 +33,7 @@ function Card({ t }: { t: Item }) {
 }
 
 /** Webflow-slider megfelelő: 8 mp-es automatikus léptetés, 500 ms csúszás, végtelenített, húzható. */
-function Slider() {
-  const items = testimonials.items;
+function Slider({ items, title }: { items: Item[]; title: string }) {
   const n = items.length;
   const slides = [...items, ...items]; // duplikálás a varratmentes körbeforduláshoz
   const maskRef = useRef<HTMLDivElement>(null);
@@ -120,7 +121,7 @@ function Slider() {
   const offset = index * slideW;
 
   return (
-    <div className="slider w-slider" role="region" aria-roledescription="carousel" aria-label={testimonials.title}>
+    <div className="slider w-slider" role="region" aria-roledescription="carousel" aria-label={title}>
       <div
         className="mask w-slider-mask"
         ref={maskRef}
@@ -147,7 +148,7 @@ function Slider() {
   );
 }
 
-export default function Testimonials() {
+export default function Testimonials({ t: testimonials, lang }: { t: Copy["testimonials"]; lang: Lang }) {
   const vertical = Array.from({ length: 6 }, (_, i) => testimonials.items[i % testimonials.items.length]);
   return (
     <div className="testimoinals">
@@ -160,7 +161,7 @@ export default function Testimonials() {
         <div className="mobile-image" {...rv("slideInLeft", 229, 10)}>
           <img
             src="/images/testimonials-phone.webp"
-            alt="A FAVO regisztrációs képernyője telefonon"
+            alt={UI[lang].testimonialsPhoneAlt}
             width={465}
             height={726}
             loading="lazy"
@@ -168,7 +169,7 @@ export default function Testimonials() {
           />
         </div>
         <div className="slider-sec" {...rv("slideInBottom", 190, 10)}>
-          <Slider />
+          <Slider items={testimonials.items} title={testimonials.title} />
         </div>
         <div className="mobile-testi">
           <div className="container">

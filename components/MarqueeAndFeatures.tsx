@@ -1,5 +1,7 @@
-import { features, marqueeTopics, registered, useCases } from "@/lib/content";
+import type { Content } from "@/lib/content";
 import { rv, type Breakpoint } from "@/lib/reveal";
+import { FEATURE_ICONS } from "@/lib/structure";
+import { UI } from "@/lib/ui";
 
 const DESKTOP: Breakpoint[] = ["main", "medium"];
 
@@ -13,12 +15,15 @@ const FEATURE_RV: [number, number][] = [
 ];
 const FEATURE_EXTRA = ["", "_2nd", "", "_2nd", ""];
 
-export default function MarqueeAndFeatures() {
+export default function MarqueeAndFeatures({ c }: { c: Content }) {
+  const { marqueeTopics, useCases, features, misc } = c.copy;
+  const ui = UI[c.lang];
+  const count = c.settings.registeredCount;
   // A szalag kétszer tartalmazza a 10 kártyát, így a -50%-os eltolás varratmentes.
   const chips = [...marqueeTopics, ...marqueeTopics];
 
   return (
-    <section className="section-marquee" aria-label="A FAVO bemutatása">
+    <section className="section-marquee" aria-label={ui.marqueeSection}>
       <div className="marquee-horizontal" aria-hidden="true">
         <div className="track-horizontal">
           {chips.map((topic, i) => (
@@ -30,14 +35,15 @@ export default function MarqueeAndFeatures() {
       </div>
 
       <div className="text-wraper">
-        {registered.count ? (
+        {count ? (
           <p className="heading-marquee">
-            <span className="bold">Már </span>
-            <span className="black">{registered.count}</span>
-            <span className="bold"> fiatal regisztrált a</span> bevezető fázisban
+            <span className="bold">{misc.registeredBefore}</span>
+            <span className="black">{count}</span>
+            <span className="bold">{misc.registeredMiddle}</span>
+            {misc.registeredAfter}
           </p>
         ) : (
-          <p className="heading-marquee">{registered.fallback}</p>
+          <p className="heading-marquee">{c.copy.registeredFallback}</p>
         )}
       </div>
 
@@ -50,7 +56,7 @@ export default function MarqueeAndFeatures() {
             <div className="wraper-box-1" {...rv("slideInBottom", 152, 11)}>
               <img
                 src="/images/use-vote.webp"
-                alt="Mosolygó fiatal férfi telefonnal"
+                alt={useCases.vote.imageAlt}
                 width={408}
                 height={653}
                 loading="lazy"
@@ -71,7 +77,7 @@ export default function MarqueeAndFeatures() {
             <div className="wraper-box-1" {...rv("slideInBottom", 210, 9)}>
               <img
                 src="/images/use-ask.webp"
-                alt="Fiatal nő sárga ingben a telefonját nézi"
+                alt={useCases.ask.imageAlt}
                 width={544}
                 height={870}
                 loading="lazy"
@@ -97,7 +103,7 @@ export default function MarqueeAndFeatures() {
             <div className="wraper-box-1" {...rv("slideInBottom", 229, 14, DESKTOP)}>
               <img
                 src="/images/rank-legenda-2.svg"
-                alt="Legenda rang jelvénye"
+                alt={ui.legendBadgeAlt}
                 width={130}
                 height={130}
                 loading="lazy"
@@ -105,7 +111,7 @@ export default function MarqueeAndFeatures() {
               />
               <img
                 src="/images/use-points.webp"
-                alt="Örömében ökölbe szorított kézzel ünneplő férfi telefonnal"
+                alt={useCases.points.imageAlt}
                 width={544}
                 height={870}
                 loading="lazy"
@@ -132,19 +138,20 @@ export default function MarqueeAndFeatures() {
             <div className="div-block" {...rv("slideInBottom", 0, 0, ["medium", "small", "tiny"])}>
               {features.items.map((f, i) => {
                 const [delay, offset] = FEATURE_RV[i];
+                const { icon, iconW } = FEATURE_ICONS[i];
                 const tagWrapExtra = f.tags.length > 2 ? " _2" : "";
                 return (
                   <div
-                    key={f.title}
+                    key={i}
                     className={`cards-inner-contnet${FEATURE_EXTRA[i] ? " " + FEATURE_EXTRA[i] : ""}`}
                     {...rv("slideInBottom", delay, offset, DESKTOP)}
                   >
-                    <img src={f.icon} alt="" width={f.iconW} height={42} loading="lazy" />
+                    <img src={icon} alt="" width={iconW} height={42} loading="lazy" />
                     <h3 className="heading-h4 as-h4">{f.title}</h3>
                     <div className={`tag-box-wraper${tagWrapExtra}`}>
                       {f.tags.map((t, j) => (
                         <div
-                          key={t}
+                          key={j}
                           className={`tag-line${f.tags.length > 2 ? (j === 0 ? " auto" : j === 1 ? " _22" : "") : ""}`}
                         >
                           <div>{t}</div>

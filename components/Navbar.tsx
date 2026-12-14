@@ -1,16 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { nav } from "@/lib/content";
+import type { Copy } from "@/lib/content";
+import { LANG_PATH, otherLang, type Lang } from "@/lib/i18n";
+import { NAV } from "@/lib/structure";
+import { UI } from "@/lib/ui";
 
-export default function Navbar() {
+export default function Navbar({ lang, labels, download }: { lang: Lang; labels: Copy["nav"]; download: string }) {
+  const ui = UI[lang];
+  const other = otherLang(lang);
   const [open, setOpen] = useState(false);
   const [sticky, setSticky] = useState(false);
   const [current, setCurrent] = useState<string | null>(null);
 
   // Aktív szekció jelzése a menüben (scrollspy)
   useEffect(() => {
-    const ids = nav.map((n) => n.href.slice(1));
+    const ids = NAV.map((n) => n.href.slice(1));
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     if (!els.length || !("IntersectionObserver" in window)) return;
     const visible = new Map<string, boolean>();
@@ -55,11 +60,11 @@ export default function Navbar() {
     >
       <div className="container w-container">
         <div className="head-sec">
-          <a href="#top" aria-label="FAVO – vissza az oldal tetejére" className="brand w-nav-brand w--current" onClick={close}>
+          <a href="#top" aria-label={ui.backToTop} className="brand w-nav-brand w--current" onClick={close}>
             <img src="/images/favo-logo.svg" alt="FAVO" width={131} height={50} />
           </a>
-          <nav id="fo-menu" aria-label="Fő navigáció" className="nav-menu w-nav-menu">
-            {nav.map((item) => (
+          <nav id="fo-menu" aria-label={ui.mainNav} className="nav-menu w-nav-menu">
+            {NAV.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -67,19 +72,28 @@ export default function Navbar() {
                 aria-current={current === item.href.slice(1) ? "location" : undefined}
                 onClick={close}
               >
-                {item.label}
+                {labels[item.key]}
               </a>
             ))}
+            <a
+              href={LANG_PATH[other]}
+              hrefLang={other}
+              lang={other}
+              className="nav-link w-nav-link nav-lang"
+              aria-label={ui.langSwitch.label}
+            >
+              {ui.langSwitch.code}
+            </a>
             <div className="navigation-button-wraper">
               <a href="#letoltes" className="nav-button w-button" onClick={close}>
-                Letöltés
+                {download}
               </a>
             </div>
           </nav>
           <button
             type="button"
             className={`menu-button w-nav-button${open ? " w--open" : ""}`}
-            aria-label={open ? "Menü bezárása" : "Menü megnyitása"}
+            aria-label={open ? ui.menuClose : ui.menuOpen}
             aria-expanded={open}
             aria-controls="fo-menu"
             onClick={() => setOpen((v) => !v)}

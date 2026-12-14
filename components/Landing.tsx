@@ -9,29 +9,34 @@ import Ranks from "@/components/Ranks";
 import RevealObserver from "@/components/RevealObserver";
 import Roadmap from "@/components/Roadmap";
 import Safety from "@/components/Safety";
+import { getContent } from "@/lib/content";
+import type { Lang } from "@/lib/i18n";
 
-export default function Home() {
+/** A teljes egyoldalas landing, a megadott nyelven. */
+export default function Landing({ lang }: { lang: Lang }) {
+  const c = getContent(lang);
+  const { copy } = c;
   return (
     <>
       <a href="#tartalom" className="skip-link">
-        Ugrás a tartalomra
+        {copy.misc.skipLink}
       </a>
       <div className="page-wraper" id="top">
-        <Navbar />
+        <Navbar lang={lang} labels={copy.nav} download={copy.misc.download} />
         <main id="tartalom">
           <div className="main-wraper">
-            <Hero />
-            <MarqueeAndFeatures />
-            <Roadmap />
-            <Ranks />
+            <Hero c={c} />
+            <MarqueeAndFeatures c={c} />
+            <Roadmap steps={copy.steps} lang={lang} />
+            <Ranks ranks={copy.ranks} lang={lang} />
           </div>
-          <Safety />
-          <Groups />
-          <Faq />
-          <Cta />
+          <Safety safety={copy.safety} />
+          <Groups c={c} />
+          <Faq faq={copy.faq} />
+          <Cta c={c} />
         </main>
       </div>
-      <Footer />
+      <Footer c={c} />
       <RevealObserver />
     </>
   );

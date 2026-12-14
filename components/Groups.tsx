@@ -1,8 +1,10 @@
-import { groups, testimonials } from "@/lib/content";
+import type { Content } from "@/lib/content";
 import { rv } from "@/lib/reveal";
+import { GROUP_IMAGES } from "@/lib/structure";
 import Testimonials from "./Testimonials";
 
-export default function Groups() {
+export default function Groups({ c }: { c: Content }) {
+  const { groups, testimonials } = c.copy;
   return (
     <section id="csoportok" className="section-steps bg" aria-labelledby="csoportok-title">
       <div className="container">
@@ -13,11 +15,11 @@ export default function Groups() {
         </div>
         <div className="box-content box-small" {...rv("growIn", 76, 10)}>
           {groups.items.map((g, i) => (
-            <div key={g.image} className="inner-box">
-              <img className="inner-image" src={g.image} alt={g.alt} width={272} height={210} loading="lazy" />
+            <div key={i} className="inner-box">
+              <img className="inner-image" src={GROUP_IMAGES[i]} alt={g.alt} width={272} height={210} loading="lazy" />
               <div className="inner-content-wrap">
-                {g.tags.map((t) => (
-                  <div key={t} className="tag-contnet">
+                {g.tags.map((t, j) => (
+                  <div key={j} className="tag-contnet">
                     <div>{t}</div>
                   </div>
                 ))}
@@ -48,7 +50,7 @@ export default function Groups() {
           ))}
         </div>
         <div className="button-content-wraper">
-          <a href={groups.ctaHref} className="nav-button nav-l w-button groups-cta">
+          <a href={c.groupsHref} className="nav-button nav-l w-button groups-cta">
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path
                 fill="currentColor"
@@ -59,7 +61,7 @@ export default function Groups() {
           </a>
         </div>
       </div>
-      {testimonials.enabled && <Testimonials />}
+      {c.settings.testimonialsEnabled && <Testimonials t={testimonials} lang={c.lang} />}
     </section>
   );
 }

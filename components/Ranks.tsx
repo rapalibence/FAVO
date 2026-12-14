@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ranks } from "@/lib/content";
+import type { Copy } from "@/lib/content";
+import type { Lang } from "@/lib/i18n";
+import { RANK_FAMILIES } from "@/lib/structure";
+import { UI } from "@/lib/ui";
 import RankSymbol from "./RankSymbol";
 
 const ROTATION_TIME = 500;
@@ -14,7 +17,9 @@ const DEPTH = 12;
  * Az eredeti Webflow-szkript (steps-content-wraper-2) logikájának React-portja,
  * kiegészítve kattintható rangjelölőkkel és szüneteltetéssel (hover / fókusz).
  */
-export default function Ranks() {
+export default function Ranks({ ranks, lang }: { ranks: Copy["ranks"]; lang: Lang }) {
+  const ui = UI[lang];
+  const families = ranks.families.map((f, i) => ({ ...f, ...RANK_FAMILIES[i] }));
   const wrapperRef = useRef<HTMLDivElement>(null);
   const stepsRef = useRef<HTMLDivElement[]>([]);
   const indexRef = useRef(0);
@@ -64,7 +69,7 @@ export default function Ranks() {
     stop();
     if (!inViewRef.current || pausedRef.current || stoppedRef.current || document.hidden) return;
     timerRef.current = window.setInterval(() => {
-      goTo((indexRef.current + 1) % ranks.families.length);
+      goTo((indexRef.current + 1) % families.length);
     }, HOLD_TIME + ROTATION_TIME);
   }, [goTo, stop]);
 
@@ -125,7 +130,7 @@ export default function Ranks() {
     if (stoppedRef.current) {
       stoppedRef.current = false;
       setStopped(false);
-      goTo((indexRef.current + 1) % ranks.families.length);
+      goTo((indexRef.current + 1) % families.length);
       start();
     } else {
       stopAuto();
@@ -143,11 +148,11 @@ export default function Ranks() {
         </div>
         <div onMouseEnter={pause} onMouseLeave={resume} onFocus={pause} onBlur={resume}>
           <div className="steps-content-wraper-2" ref={wrapperRef} aria-live="polite">
-            {ranks.families.map((fam, i) => {
+            {families.map((fam, i) => {
               const top = fam.levels[fam.levels.length - 1];
               return (
                 <div
-                  key={fam.name}
+                  key={i}
                   ref={(el) => {
                     if (el) stepsRef.current[i] = el;
                   }}
@@ -174,19 +179,19 @@ export default function Ranks() {
                         );
                       })}
                     </div>
-                    <img src={top} alt={`${fam.name} rang jelvénye`} width={200} height={200} loading="lazy" />
+                    <img src={top} alt={ui.rankBadge(fam.name)} width={200} height={200} loading="lazy" />
                   </div>
                   <div className="badage-content-2">
                     <div className="badage-content-inner">
-                      <div className={`num-2 rank-symbol rank-symbol--${fam.symbol}${fam.name === "FAVO One" ? " rank-symbol--one" : ""}`}>
+                      <div className={`num-2 rank-symbol rank-symbol--${fam.symbol}${fam.one ? " rank-symbol--one" : ""}`}>
                         <RankSymbol symbol={fam.symbol} />
                       </div>
                       <div className="div-block-4">
                         <h3 className="heading-h4 left as-h4">{fam.name}</h3>
-                        <ul className="rank-levels" aria-label={`${fam.name}: ${fam.levels.length} szint`}>
+                        <ul className="rank-levels" aria-label={ui.rankLevels(fam.name, fam.levels.length)}>
                           {fam.levels.map((src, l) => (
                             <li key={src}>
-                              <img src={src} alt={`${fam.name}, ${l + 1}. szint`} width={44} height={44} loading="lazy" />
+                              <img src={src} alt={ui.rankLevel(fam.name, l + 1)} width={44} height={44} loading="lazy" />
                             </li>
                           ))}
                         </ul>
@@ -204,13 +209,13 @@ export default function Ranks() {
             })}
           </div>
 
-          <div className="rank-dots" role="group" aria-label="Rang kiválasztása">
-            {ranks.families.map((fam, i) => (
+          <div className="rank-dots" role="group" aria-label={ui.rankPick}>
+            {families.map((fam, i) => (
               <button
-                key={fam.name}
+                key={i}
                 type="button"
                 className={`rank-dot${i === current ? " is-current" : ""}`}
-                aria-label={`Rangcsalád: ${fam.name}`}
+                aria-label={ui.rankFamily(fam.name)}
                 aria-pressed={i === current}
                 onClick={() => {
                   stopAuto();
@@ -221,7 +226,7 @@ export default function Ranks() {
             <button
               type="button"
               className="rank-toggle"
-              aria-label={stopped ? "Automatikus lapozás indítása" : "Automatikus lapozás megállítása"}
+              aria-label={stopped ? ui.autoStart : ui.autoStop}
               onClick={toggleAuto}
             >
               {stopped ? (

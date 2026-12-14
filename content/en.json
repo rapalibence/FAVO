@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "title": "FAVO – Speak your mind.",
+    "description": "FAVO is the first Hungarian voting and opinion platform. Vote, ask questions, earn points – in a safe space with automated moderation.",
+    "ogImageAlt": "FAVO – Speak your mind."
+  },
+  "hero": {
+    "title": "Speak your mind.",
+    "lead": "FAVO is the first Hungarian voting and opinion platform, built for Gen Z and Gen Alpha. Vote, ask questions, earn points – in a safe space with automated moderation.",
+    "downloadLabel": "Download now",
+    "comingSoonLabel": "Coming soon to iOS and Android",
+    "howLabel": "How does it work? →",
+    "tags": [
+      "Ages 14+",
+      "Automated moderation",
+      "GDPR-compliant",
+      "Made in Hungary"
+    ]
+  },
+  "waitlist": {
+    "label": "Notify me at launch",
+    "title": "We'll tell you when it's out",
+    "text": "Drop us an email and you'll be among the first to hear when FAVO launches.",
+    "mailSubject": "Notify me when FAVO launches",
+    "mailBody": "Hi! Please let me know when FAVO is available to download."
+  },
+  "nav": {
+    "howItWorks": "how it works",
+    "game": "game",
+    "safety": "safety",
+    "groups": "groups",
+    "faq": "FAQ"
+  },
+  "marqueeTopics": [
+    "🎵 Music",
+    "⚽ Sports",
+    "🎬 Movies & series",
+    "🎮 Gaming",
+    "🍕 Food",
+    "👟 Fashion",
+    "✈️ Travel",
+    "📱 Tech",
+    "🏙️ Your city",
+    "🌱 Environment"
+  ],
+  "registeredFallback": "Vote on what you actually care about.",
+  "useCases": {
+    "title": "What can you use FAVO for?",
+    "vote": {
+      "title": "Vote on anything",
+      "text": "Simple, multiple-choice, scale or ranking polls in just a few taps.",
+      "yes": "Yes",
+      "no": "No",
+      "imageAlt": "Smiling young man holding a phone"
+    },
+    "ask": {
+      "title": "Ask your own question",
+      "text": "Put your question to FAVO users, your city, your own community or your group.",
+      "imageAlt": "Young woman in a yellow shirt looking at her phone"
+    },
+    "points": {
+      "title": "Earn points, swap them for FAVO tokens",
+      "text": "Every activity earns FAVO points: 100 points = 1 FAVO token.",
+      "imageAlt": "Man holding a phone, celebrating with a clenched fist"
+    }
+  },
+  "features": {
+    "title": "An app for when you're curious.",
+    "items": [
+      {
+        "title": "Trendy, visual interface",
+        "tags": [
+          "TikTok-fast",
+          "Insta-clean"
+        ]
+      },
+      {
+        "title": "World-class automated moderation",
+        "tags": [
+          "no harmful content"
+        ]
+      },
+      {
+        "title": "Location-based polls",
+        "tags": [
+          "your school",
+          "your city",
+          "your community"
+        ]
+      },
+      {
+        "title": "Ranks, badges, fun",
+        "tags": [
+          "opinions can be a game too"
+        ]
+      },
+      {
+        "title": "FAVO Token",
+        "tags": [
+          "your input creates value"
+        ]
+      }
+    ]
+  },
+  "steps": {
+    "title": "How to use it in 4 steps",
+    "items": [
+      {
+        "title": "Sign up",
+        "text": "Email address and phone number, in 30 seconds",
+        "alt": "FAVO sign-up screen with email and phone number fields"
+      },
+      {
+        "title": "Create your unique FAVOID",
+        "text": "You verify yourself once, so there's a real person behind every account.",
+        "alt": "FAVOID verification screen"
+      },
+      {
+        "title": "Join groups",
+        "text": "School, friends, interests – pick what matters to you.",
+        "alt": "Choosing interests in the FAVO app"
+      },
+      {
+        "title": "Vote, start polls, get rewarded",
+        "text": "Every vote earns points. Vote every day and build your streak.",
+        "alt": "Voting screen in the FAVO app"
+      }
+    ]
+  },
+  "ranks": {
+    "title": "From Spark to Legend.",
+    "subtitle": "12 ranks, with FAVO One at the top.",
+    "cta": "points and tokens →",
+    "families": [
+      {
+        "name": "Spark",
+        "text": "Everyone starts here. You vote, ask questions, invite your friends – and every activity brings you closer to the next spark."
+      },
+      {
+        "name": "Flame",
+        "text": "You're a regular now. Your questions get conversations going, and more and more people want to know what you think."
+      },
+      {
+        "name": "Star",
+        "text": "Your questions travel far and your community counts on you. Now you help shape what FAVO is about."
+      },
+      {
+        "name": "Legend",
+        "text": "Few make it this far. Your impact lasts, and you inspire others to make their voices heard."
+      },
+      {
+        "name": "FAVO One",
+        "text": "The top. One level, one badge – there's nothing above it."
+      }
+    ]
+  },
+  "safety": {
+    "title": "Everything we do to make the “FAVOverse” as safe as possible",
+    "items": [
+      {
+        "title": "Automated moderation 24/7",
+        "text": "we filter all content in real time"
+      },
+      {
+        "title": "Encrypted, distributed voting",
+        "text": "your data is encrypted and tamper-proof"
+      },
+      {
+        "title": "Reach based on “network theory”",
+        "text": "only the very best questions reach everyone"
+      }
+    ]
+  },
+  "groups": {
+    "title": "Groups for friends and acquaintances, communities for schools and cities",
+    "items": [
+      {
+        "alt": "Two friends hugging on a forest path",
+        "tags": [
+          "for acquaintances",
+          "for friends"
+        ]
+      },
+      {
+        "alt": "Brick school building",
+        "tags": [
+          "for schools"
+        ]
+      },
+      {
+        "alt": "Budapest skyline with the Parliament",
+        "tags": [
+          "for cities"
+        ]
+      }
+    ],
+    "cta": "Interested in groups? Write to us →",
+    "mailSubject": "Group / community feature"
+  },
+  "testimonials": {
+    "title": "What testers said",
+    "items": [
+      {
+        "name": "John Doe",
+        "age": "(21)",
+        "place": "Vasvári Pál Gimnázium",
+        "quote": "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.”"
+      },
+      {
+        "name": "John Doe",
+        "age": "(21)",
+        "place": "Vasvári Pál Gimnázium",
+        "quote": "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.”"
+      },
+      {
+        "name": "John Doe",
+        "age": "(21)",
+        "place": "Vasvári Pál Gimnázium",
+        "quote": "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.”"
+      },
+      {
+        "name": "John Doe",
+        "age": "(21)",
+        "place": "Vasvári Pál Gimnázium",
+        "quote": "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.”"
+      }
+    ]
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "What is FAVO?",
+        "a": "FAVO is the first Hungarian voting and opinion platform. You can vote on anything, ask your own questions and earn points for every activity – in a safe space with automated moderation."
+      },
+      {
+        "q": "How do I sign up?",
+        "a": "With your email address and phone number, in about 30 seconds. Then you create your unique, KYC-based FAVOID – everyone can do this only once, so there's a real person behind every account."
+      },
+      {
+        "q": "What are FAVO points and the token for?",
+        "a": "Every activity earns FAVO points: voting, asking a question, inviting a friend. 100 points = 1 FAVO token. Points also move you up the ranks, from your first Spark all the way to FAVO One."
+      },
+      {
+        "q": "How safe is FAVO?",
+        "a": "All content is filtered in real time, 24/7, by automated moderation. Your data is encrypted, and crypto and distributed technology make voting tamper-proof."
+      },
+      {
+        "q": "What kind of groups can I create?",
+        "a": "Closed groups for acquaintances and friends, and communities for schools and cities. You can put your question to the whole FAVO community, your city or your own group."
+      },
+      {
+        "q": "Where can I download it?",
+        "a": "FAVO will be available on the App Store for iOS and on Google Play for Android."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready to be heard?",
+    "curious": "Curious too?",
+    "newsletterTitle": "Subscribe to our newsletter",
+    "placeholder": "Enter your email address",
+    "submit": "Subscribe",
+    "submitting": "Sending…",
+    "success": "Thank you! Your submission has been received.",
+    "error": "Oops! Something went wrong while submitting the form."
+  },
+  "footer": {
+    "productTitle": "Product",
+    "companyTitle": "Company",
+    "links": {
+      "howItWorks": "How it works",
+      "download": "Download",
+      "groups": "Groups",
+      "faq": "FAQ",
+      "roadmap": "Roadmap",
+      "about": "About us",
+      "blog": "Blog",
+      "press": "Press",
+      "careers": "Careers"
+    },
+    "legal": {
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "cookies": "Cookies"
+    },
+    "copyright": "© 2026 FAVO • Made in Hungary ❤️"
+  },
+  "misc": {
+    "skipLink": "Skip to content",
+    "download": "Download",
+    "comingSoon": "Coming soon",
+    "heroWord": "It counts.",
+    "registeredBefore": "Already ",
+    "registeredMiddle": " young people joined",
+    "registeredAfter": " during the launch phase",
+    "waitlistNote": "Your email app will open, addressed to:",
+    "contactTitle": "Contact",
+    "contactMailSubject": "Getting in touch"
+  }
+}

@@ -1150,3 +1150,63 @@ h3:where(.as-h5) {
   top: -58px;
   right: 27px;
 }
+
+/* ==========================================================================
+   Kétnyelvűség (2026-12)
+   ========================================================================== */
+
+/* A hero „Számít.” felirata: SVG a kép koordinátarendszerében (lib/heroWord.ts) */
+.hero-figure {
+  position: relative;
+}
+
+.hero-word {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hero-word text {
+  font-family: var(--font-figtree), "Figtree", sans-serif;
+  font-weight: 900;
+  fill: #0a0a0a;
+}
+
+/* Nyelvváltó a menüben */
+.nav-link.nav-lang {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+@media screen and (min-width: 992px) {
+  .nav-link.nav-lang {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+/* Nyelvváltó doboz a láblécben (az eredeti „HU” doboz helyén) */
+a.lang {
+  text-decoration: none;
+}
+
+.lang-code {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Ha nincs közösségi ikon, a nyelvdoboz a kapcsolati adatok alatt, középen álljon
+   (az eredeti sorrend – ikonsor a blokk tetején – csak ikonokkal értelmes) */
+@media screen and (max-width: 991px) {
+  .social-icon-wraper:not(:has(.social-icon)) {
+    order: 0;
+    justify-content: center;
+    margin-top: 16px;
+    margin-bottom: 0;
+  }
+}

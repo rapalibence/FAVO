@@ -1,8 +1,13 @@
 "use client";
 
 import { useState, type CSSProperties, type KeyboardEvent } from "react";
-import { steps } from "@/lib/content";
+import type { Copy } from "@/lib/content";
+import type { Lang } from "@/lib/i18n";
 import { rv } from "@/lib/reveal";
+import { STEP_IMAGES } from "@/lib/structure";
+import { UI } from "@/lib/ui";
+
+type Steps = Copy["steps"];
 
 /** Panelek osztályai az eredeti markup szerint. */
 const PANEL = ["", "pannel-2", "pannel-3", "pannel-2"];
@@ -16,7 +21,8 @@ function distanceClass(i: number, active: number) {
   return d === 0 ? "active" : d === 1 ? "near" : d === 2 ? "far" : "farthest";
 }
 
-function RoadmapGroup() {
+function RoadmapGroup({ steps, lang }: { steps: Steps; lang: Lang }) {
+  const ui = UI[lang];
   const [active, setActive] = useState(0);
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>, i: number) => {
@@ -39,18 +45,18 @@ function RoadmapGroup() {
 
   return (
     <div className="roadmap_component desktop" {...rv("slideInBottom", 190, 13)}>
-      <div className="roadmap_layout" role="tablist" aria-label="A FAVO használatának 4 lépése">
+      <div className="roadmap_layout" role="tablist" aria-label={ui.stepsTablist}>
         {steps.items.map((step, i) => {
           const base = PANEL[i];
           const dist = distanceClass(i, active);
           const isActive = i === active;
           return (
             <div
-              key={step.title}
+              key={i}
               role="tab"
               tabIndex={isActive ? 0 : -1}
               aria-selected={isActive}
-              aria-label={`${i + 1}. lépés: ${step.title}`}
+              aria-label={ui.step(i + 1, step.title)}
               className={`roadmap_panel ${base} ${dist}`.replace(/\s+/g, " ").trim()}
               style={{ "--basis": `calc(${((WEIGHT[dist] / total) * 100).toFixed(3)}% - ${GAP_SHARE_PX}px)` } as CSSProperties}
               onClick={() => setActive(i)}
@@ -71,7 +77,7 @@ function RoadmapGroup() {
               </div>
               <img
                 className={`dsktop-image${i > 0 ? " _2" : ""}`}
-                src={step.image}
+                src={STEP_IMAGES[i]}
                 alt={step.alt}
                 width={457}
                 height={505}
@@ -92,7 +98,7 @@ function RoadmapGroup() {
   );
 }
 
-export default function Roadmap() {
+export default function Roadmap({ steps, lang }: { steps: Steps; lang: Lang }) {
   return (
     <section id="hogyan-mukodik" className="section-card" aria-labelledby="hogyan-title">
       <div className="container">
@@ -103,7 +109,7 @@ export default function Roadmap() {
         </div>
         {/* Az eredeti oldalon a külön "mobile" változat minden méreten rejtett volt,
             mobilon is ez az asztali komponens jelenik meg egymás alá rendezve. */}
-        <RoadmapGroup />
+        <RoadmapGroup steps={steps} lang={lang} />
       </div>
     </section>
   );

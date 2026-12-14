@@ -1,8 +1,8 @@
-import { faq } from "@/lib/content";
+import type { Copy } from "@/lib/content";
 import { rv } from "@/lib/reveal";
 
 /** Új szekció: a menüben szereplő „GYIK” az eredetin sehova nem mutatott. */
-export default function Faq() {
+export default function Faq({ faq }: { faq: Copy["faq"] }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -23,7 +23,7 @@ export default function Faq() {
         </div>
         <div className="faq-list" {...rv("slideInBottom", 120, 8)}>
           {faq.items.map((item, i) => (
-            <details key={item.q} className="faq-item" name="gyik" open={i === 0}>
+            <details key={i} className="faq-item" name="gyik" open={i === 0}>
               <summary className="faq-q">
                 <span>{item.q}</span>
                 <span className="faq-icon" aria-hidden="true" />

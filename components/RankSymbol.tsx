@@ -1,4 +1,4 @@
-import type { RankSymbol as Symbol } from "@/lib/content";
+import type { RankSymbol as Symbol } from "@/lib/structure";
 
 /** A rangcsaládok jele (ugyanazok a formák, mint a jelvényeken). */
 const PATHS: Record<Symbol, string> = {

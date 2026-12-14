@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "title": "FAVO – Mondd el a véleményed.",
+    "description": "A FAVO az első magyar szavazó- és véleményplatform. Szavazz, indíts kérdést, gyűjts pontokat – biztonságos térben, automatizált moderációval.",
+    "ogImageAlt": "FAVO – Mondd el a véleményed."
+  },
+  "hero": {
+    "title": "Mondd el a véleményed.",
+    "lead": "A FAVO az első magyar szavazó- és véleményplatform, amit a Z és Alfa generációnak terveztünk. Szavazz, indíts kérdést, gyűjts pontokat – biztonságos térben, automatizált moderációval.",
+    "downloadLabel": "Töltsd le most",
+    "comingSoonLabel": "Hamarosan iOS-re és Androidra",
+    "howLabel": "Hogyan működik? →",
+    "tags": [
+      "14+ korhatár",
+      "Automatizált moderáció",
+      "GDPR-konform",
+      "magyar fejlesztés"
+    ]
+  },
+  "waitlist": {
+    "label": "Értesíts, ha elérhető",
+    "title": "Szólunk, amint letölthető",
+    "text": "Írj nekünk egy e-mailt, és az elsők között értesítünk, amikor elindul a FAVO.",
+    "mailSubject": "Értesítést kérek a FAVO indulásáról",
+    "mailBody": "Szia! Szóljatok, kérlek, amikor letölthető a FAVO."
+  },
+  "nav": {
+    "howItWorks": "hogyan működik",
+    "game": "játék",
+    "safety": "biztonság",
+    "groups": "csoportok",
+    "faq": "GYIK"
+  },
+  "marqueeTopics": [
+    "🎵 Zene",
+    "⚽ Sport",
+    "🎬 Film & sorozat",
+    "🎮 Gaming",
+    "🍕 Gasztró",
+    "👟 Divat",
+    "✈️ Utazás",
+    "📱 Tech",
+    "🏙️ Városod",
+    "🌱 Környezet"
+  ],
+  "registeredFallback": "Szavazz arról, ami tényleg érdekel.",
+  "useCases": {
+    "title": "Mire használhatod a FAVO-t?",
+    "vote": {
+      "title": "Szavazz bármiről",
+      "text": "Egyszerű, többválasztós, skála vagy rangsor szavazatok pár tap alatt.",
+      "yes": "Igen",
+      "no": "Nem",
+      "imageAlt": "Mosolygó fiatal férfi telefonnal"
+    },
+    "ask": {
+      "title": "Indíts saját kérdést",
+      "text": "Tedd fel a kérdésed a FAVO felhasználók, városod, saját közösséged vagy csoportod felé.",
+      "imageAlt": "Fiatal nő sárga ingben a telefonját nézi"
+    },
+    "points": {
+      "title": "Gyűjts pontot, váltsd be FAVO tokenre",
+      "text": "Minden aktivitás FAVO pontot ér, 100 pont = 1 FAVO token.",
+      "imageAlt": "Örömében ökölbe szorított kézzel ünneplő férfi telefonnal"
+    }
+  },
+  "features": {
+    "title": "Egy app, ami segít, ha kíváncsi vagy.",
+    "items": [
+      {
+        "title": "Trendi, vizuális felület",
+        "tags": [
+          "TikTok-gyors",
+          "Insta-tiszta"
+        ]
+      },
+      {
+        "title": "Világszínvonalú automatizált moderáció",
+        "tags": [
+          "semmi káros tartalom"
+        ]
+      },
+      {
+        "title": "Lokáció-alapú szavazások",
+        "tags": [
+          "a te suliddal",
+          "a te városodról",
+          "a te közösségedben"
+        ]
+      },
+      {
+        "title": "Rangok, jelvények, szórakozás",
+        "tags": [
+          "mert a vélemény játék is"
+        ]
+      },
+      {
+        "title": "FAVO Token",
+        "tags": [
+          "a részvételed értéket teremt"
+        ]
+      }
+    ]
+  },
+  "steps": {
+    "title": "Hogyan használd 4 lépésben",
+    "items": [
+      {
+        "title": "Regisztrálj",
+        "text": "E-mail-cím és telefonszám, 30 másodperc alatt",
+        "alt": "FAVO regisztrációs képernyő e-mail és telefonszám mezővel"
+      },
+      {
+        "title": "Hozd létre egyedi FAVOID-dat",
+        "text": "Egyszer igazolod magad, így minden fiók mögött egy valódi ember áll.",
+        "alt": "FAVOID hitelesítési képernyő"
+      },
+      {
+        "title": "Csatlakozz csoportokhoz",
+        "text": "Iskola, haverok, érdeklődési kör – válaszd ki, ami fontos neked.",
+        "alt": "Érdeklődési körök kiválasztása a FAVO appban"
+      },
+      {
+        "title": "Szavazz, indíts szavazást, kapj jutalmat",
+        "text": "Minden szavazat pontot ér. Szavazz minden nap, és építsd a sorozatod.",
+        "alt": "Szavazási képernyő a FAVO appban"
+      }
+    ]
+  },
+  "ranks": {
+    "title": "Szikrából Legenda.",
+    "subtitle": "12 rang, a csúcson a FAVO One.",
+    "cta": "pontrendszer és tokenek →",
+    "families": [
+      {
+        "name": "Szikra",
+        "text": "Itt kezd mindenki. Szavazol, kérdést indítasz, meghívod a haverokat – és minden aktivitással közelebb kerülsz a következő szikrához."
+      },
+      {
+        "name": "Láng",
+        "text": "Már rendszeresen ott vagy. A kérdéseid beindítják a beszélgetést, és egyre többen kíváncsiak a véleményedre."
+      },
+      {
+        "name": "Csillag",
+        "text": "A kérdéseid messzire jutnak, a közösséged számít rád. Itt már te is formálod, miről szól a FAVO."
+      },
+      {
+        "name": "Legenda",
+        "text": "Kevesen jutnak idáig. A hatásod maradandó, és másokat is arra inspirálsz, hogy hallassák a hangjukat."
+      },
+      {
+        "name": "FAVO One",
+        "text": "A csúcs. Egyetlen szint, egyetlen jelvény – ennél feljebb nincs."
+      }
+    ]
+  },
+  "safety": {
+    "title": "Mi mindent megteszünk, hogy a „FAVOverzum” a lehető legbiztonságosabb legyen",
+    "items": [
+      {
+        "title": "Automatizált moderáció 24/7",
+        "text": "minden tartalmat valós időben szűrünk"
+      },
+      {
+        "title": "Titkosított, elosztott szavazás",
+        "text": "adataid titkosítva, manipulálhatatlanul"
+      },
+      {
+        "title": "„Hálózatelmélet” alapú terjedés",
+        "text": "csak a lehető legjobb kérdések jutnak el mindenkihez"
+      }
+    ]
+  },
+  "groups": {
+    "title": "Csoportok ismerősöknek, barátoknak és közösségek iskoláknak, városoknak",
+    "items": [
+      {
+        "alt": "Két barát egymást átölelve egy erdei úton",
+        "tags": [
+          "ismerősöknek",
+          "barátoknak"
+        ]
+      },
+      {
+        "alt": "Téglaépületes iskola",
+        "tags": [
+          "iskoláknak"
+        ]
+      },
+      {
+        "alt": "Budapest látképe a Parlamenttel",
+        "tags": [
+          "városoknak"
+        ]
+      }
+    ],
+    "cta": "Érdekel a csoport funkció? Írj nekünk →",
+    "mailSubject": "Csoport / közösség funkció"
+  },
+  "testimonials": {
+    "title": "Tesztelők mondták",
+    "items": [
+      {
+        "name": "John Doe",
+        "age": "(21)",
+        "place": "Vasvári Pál Gimnázium",
+        "quote": "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.”"
+      },
+      {
+        "name": "John Doe",
+        "age": "(21)",
+        "place": "Vasvári Pál Gimnázium",
+        "quote": "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.”"
+      },
+      {
+        "name": "John Doe",
+        "age": "(21)",
+        "place": "Vasvári Pál Gimnázium",
+        "quote": "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.”"
+      },
+      {
+        "name": "John Doe",
+        "age": "(21)",
+        "place": "Vasvári Pál Gimnázium",
+        "quote": "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.”"
+      }
+    ]
+  },
+  "faq": {
+    "title": "Gyakori kérdések",
+    "items": [
+      {
+        "q": "Mi az a FAVO?",
+        "a": "A FAVO az első magyar szavazó- és véleményplatform. Szavazhatsz bármiről, saját kérdést indíthatsz, és minden aktivitásért pontot gyűjtesz – biztonságos térben, automatizált moderációval."
+      },
+      {
+        "q": "Hogyan tudok regisztrálni?",
+        "a": "E-mail-címmel és telefonszámmal, nagyjából 30 másodperc alatt. Utána létrehozod az egyedi, KYC-alapú FAVOID-dat – ezt mindenki csak egyszer teheti meg, így egy fiók mögött egy valódi ember áll."
+      },
+      {
+        "q": "Mire jók a FAVO pontok és a token?",
+        "a": "Minden aktivitás FAVO pontot ér: szavazás, kérdésindítás, ismerős meghívása. 100 pont = 1 FAVO token. A pontokkal a rangokban is előrébb lépsz, az első Szikrától egészen a FAVO One-ig."
+      },
+      {
+        "q": "Mennyire biztonságos a FAVO?",
+        "a": "Minden tartalmat valós időben, 24/7 szűr az automatizált moderáció. Az adataid titkosítva vannak, a szavazás pedig crypto- és elosztott technológiával manipulálhatatlan."
+      },
+      {
+        "q": "Milyen csoportokat hozhatok létre?",
+        "a": "Zárt csoportot ismerősöknek és barátoknak, valamint közösséget iskoláknak és városoknak. A kérdésedet a teljes FAVO-közösségnek, a városodnak vagy a saját csoportodnak is felteheted."
+      },
+      {
+        "q": "Hol tudom letölteni?",
+        "a": "A FAVO iOS-re az App Store-ból, Androidra a Google Playről lesz letölthető."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Készen állsz, hogy halljanak?",
+    "curious": "Te is kíváncsi vagy?",
+    "newsletterTitle": "Iratkozz fel hírlevelünkre",
+    "placeholder": "E-mail cím megadása",
+    "submit": "Feliratkozom",
+    "submitting": "Küldés…",
+    "success": "Köszönjük! A beküldés sikeresen megtörtént!",
+    "error": "Hoppá! Hiba történt az űrlap beküldésekor."
+  },
+  "footer": {
+    "productTitle": "Termék",
+    "companyTitle": "Cég",
+    "links": {
+      "howItWorks": "Hogyan működik",
+      "download": "Letöltés",
+      "groups": "Csoportok",
+      "faq": "GYIK",
+      "roadmap": "Roadmap",
+      "about": "Rólunk",
+      "blog": "Blog",
+      "press": "Sajtó",
+      "careers": "Karrier"
+    },
+    "legal": {
+      "privacy": "Adatvédelem",
+      "terms": "ÁSZF",
+      "cookies": "Cookie-k"
+    },
+    "copyright": "© 2026 FAVO • Magyar fejlesztés ❤️"
+  },
+  "misc": {
+    "skipLink": "Ugrás a tartalomra",
+    "download": "Letöltés",
+    "comingSoon": "Hamarosan",
+    "heroWord": "Számít.",
+    "registeredBefore": "Már ",
+    "registeredMiddle": " fiatal regisztrált a",
+    "registeredAfter": " bevezető fázisban",
+    "waitlistNote": "Megnyílik a leveleződ, a címzett:",
+    "contactTitle": "Kapcsolat",
+    "contactMailSubject": "Kapcsolatfelvétel"
+  }
+}

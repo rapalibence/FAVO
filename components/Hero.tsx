@@ -1,17 +1,19 @@
-import { hero, waitlist } from "@/lib/content";
-import { storesLive, waitlistHref } from "@/lib/cta";
+import type { Content } from "@/lib/content";
+import { HERO_WORD_DESKTOP, HERO_WORD_MOBILE, heroWordSize, type HeroWordLayout } from "@/lib/heroWord";
 import { rv } from "@/lib/reveal";
+import { UI } from "@/lib/ui";
 import StoreButtons from "./StoreButtons";
 
 /** CTA-blokk: élesben az áruházgombok, előtte a várólista az elsődleges akció. */
-function HeroActions({ centered = false }: { centered?: boolean }) {
+function HeroActions({ c, centered = false }: { c: Content; centered?: boolean }) {
+  const { hero, waitlist } = c.copy;
   return (
     <div className={`bottom-content hero-actions${centered ? " center-button" : ""}`}>
-      <p className="heading-h6 hero-kicker">{storesLive ? hero.downloadLabel : hero.comingSoonLabel}</p>
-      {storesLive ? (
+      <p className="heading-h6 hero-kicker">{c.storesLive ? hero.downloadLabel : hero.comingSoonLabel}</p>
+      {c.storesLive ? (
         <div className="hero-cta-row">
           <div className="hero-stores">
-            <StoreButtons />
+            <StoreButtons c={c} />
           </div>
           <a href="#hogyan-mukodik" className="hero-link">
             {hero.howLabel}
@@ -20,7 +22,7 @@ function HeroActions({ centered = false }: { centered?: boolean }) {
       ) : (
         <>
           <div className="hero-cta-row">
-            <a href={waitlistHref} className="nav-button hero-primary">
+            <a href={c.waitlistHref} className="nav-button hero-primary">
               {waitlist.label}
             </a>
             <a href="#hogyan-mukodik" className="hero-link">
@@ -28,7 +30,7 @@ function HeroActions({ centered = false }: { centered?: boolean }) {
             </a>
           </div>
           <div className="hero-stores hero-stores--soon">
-            <StoreButtons />
+            <StoreButtons c={c} />
           </div>
         </>
       )}
@@ -36,17 +38,30 @@ function HeroActions({ centered = false }: { centered?: boolean }) {
   );
 }
 
-function HeroTags() {
+function HeroTags({ c }: { c: Content }) {
   return (
-    <ul className="hero-tags" aria-label="A FAVO röviden">
-      {hero.tags.map((t) => (
+    <ul className="hero-tags" aria-label={UI[c.lang].heroTags}>
+      {c.copy.hero.tags.map((t) => (
         <li key={t}>{t}</li>
       ))}
     </ul>
   );
 }
 
-export default function Hero() {
+/** A „Számít.” felirat a kép koordinátarendszerében (lásd lib/heroWord.ts). */
+function HeroWord({ text, layout }: { text: string; layout: HeroWordLayout }) {
+  return (
+    <svg className="hero-word" viewBox={`0 0 ${layout.width} ${layout.height}`} aria-hidden="true" focusable="false">
+      <text x={layout.x} y={layout.baseline} fontSize={heroWordSize(text, layout)}>
+        {text}
+      </text>
+    </svg>
+  );
+}
+
+export default function Hero({ c }: { c: Content }) {
+  const { hero, misc } = c.copy;
+  const ui = UI[c.lang];
   return (
     <section className="section_banner-2" aria-labelledby="hero-title">
       <div className="container">
@@ -57,7 +72,7 @@ export default function Hero() {
               {hero.title}
             </h1>
             <p className="paragrapgh-md-2 hero-lead">{hero.lead}</p>
-            <HeroActions />
+            <HeroActions c={c} />
           </div>
           <div className="right-block" />
         </div>
@@ -65,28 +80,32 @@ export default function Hero() {
         {/* Mobil / tablet nézet */}
         <div className="mobile-banner" {...rv("slideInBottom", 171, 10)}>
           <h1 className="heading-h1-2">{hero.title}</h1>
-          <img
-            src="/images/hero-phone-mobile.webp"
-            alt="A FAVO alkalmazás szavazási képernyője egy telefonon – Számít."
-            width={720}
-            height={834}
-            className="image-4"
-            fetchPriority="high"
-          />
-          <HeroTags />
+          <div className="hero-figure">
+            <img
+              src="/images/hero-phone-mobile.webp"
+              alt={`${ui.heroMobileImageAlt} – ${misc.heroWord}`}
+              width={720}
+              height={834}
+              className="image-4"
+              fetchPriority="high"
+            />
+            <HeroWord text={misc.heroWord} layout={HERO_WORD_MOBILE} />
+          </div>
+          <HeroTags c={c} />
           <p className="paragrapgh-md-2 center-p hero-lead">{hero.lead}</p>
-          <HeroActions centered />
+          <HeroActions c={c} centered />
         </div>
       </div>
       <div className="image hero-visual" {...rv("slideInRight", 114, 4)}>
         <img
           src="/images/hero-phone-clean.webp"
-          alt="A FAVO alkalmazás egy telefonon – Számít."
+          alt={`${ui.heroImageAlt} – ${misc.heroWord}`}
           width={952}
           height={790}
           fetchPriority="high"
         />
-        <HeroTags />
+        <HeroWord text={misc.heroWord} layout={HERO_WORD_DESKTOP} />
+        <HeroTags c={c} />
       </div>
     </section>
   );

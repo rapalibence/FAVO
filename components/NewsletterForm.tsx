@@ -1,11 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { cta } from "@/lib/content";
+import type { Copy } from "@/lib/content";
+import type { Lang } from "@/lib/i18n";
+import { UI } from "@/lib/ui";
 
 type Status = "idle" | "sending" | "done" | "error";
 
-export default function NewsletterForm() {
+export default function NewsletterForm({ cta, lang }: { cta: Copy["cta"]; lang: Lang }) {
   const [status, setStatus] = useState<Status>("idle");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -36,7 +38,7 @@ export default function NewsletterForm() {
           </div>
           <div className="div-block-2">
             <label htmlFor="email" className="sr-only">
-              E-mail cím
+              {UI[lang].emailLabel}
             </label>
             <input
               className="text-field w-input"
