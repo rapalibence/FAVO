@@ -51,7 +51,7 @@ export const hero = {
   comingSoonLabel: "Hamarosan iOS-re és Androidra",
   howLabel: "Hogyan működik? →",
   /** A hero kép alatti címkék (korábban a képbe égetve). */
-  tags: ["14+ korhatár", "AI moderátor", "GDPR-konform", "magyar fejlesztés"],
+  tags: ["14+ korhatár", "Automatizált moderáció", "GDPR-konform", "magyar fejlesztés"],
 };
 
 /** A futó szalag kártyái (az eredetin üres fehér helykitöltő kártyák voltak). */
