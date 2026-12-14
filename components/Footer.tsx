@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import type { Content } from "@/lib/content";
-import { LANG_PATH, otherLang } from "@/lib/i18n";
+import { LANG_PATH, PRIVACY_PATH, otherLang } from "@/lib/i18n";
 import { FOOTER_COMPANY, FOOTER_LEGAL, FOOTER_PRODUCT } from "@/lib/structure";
 import { UI } from "@/lib/ui";
 import { CONSENT_TEXT, validGtmId } from "@/lib/consent";
@@ -31,32 +31,37 @@ function Socials({ c }: { c: Content }) {
 }
 
 /** Nyelvváltó doboz – az eredeti Webflow-terv „HU” doboza, most működő linkként. */
-function LangBox({ c, className }: { c: Content; className: string }) {
+function LangBox({ c, className, href }: { c: Content; className: string; href?: string }) {
   const other = otherLang(c.lang);
   const ui = UI[c.lang];
   return (
-    <a href={LANG_PATH[other]} hrefLang={other} lang={other} className={`lang ${className}`} aria-label={ui.langSwitch.label}>
+    <a href={href ?? LANG_PATH[other]} hrefLang={other} lang={other} className={`lang ${className}`} aria-label={ui.langSwitch.label}>
       <span className="lang-code">{ui.langSwitch.code}</span>
     </a>
   );
 }
 
-export default function Footer({ c }: { c: Content }) {
+export default function Footer({ c, onHome = true, langHref }: { c: Content; onHome?: boolean; langHref?: string }) {
   const { footer, misc } = c.copy;
   const s = c.settings;
+  // Aloldalon a szekció-horgonyok a főoldalra mutatnak.
+  const anchor = (href: string) => (onHome || !href.startsWith("#") ? href : `${LANG_PATH[c.lang]}${href}`);
+  // Az adatvédelmi tájékoztató saját oldal; a Beállításokban megadott link felülírja.
+  const legalHref = (key: (typeof FOOTER_LEGAL)[number]) =>
+    key === "privacy" ? s.links.privacy || PRIVACY_PATH[c.lang] : key === "cookies" ? s.links.cookies || `${PRIVACY_PATH[c.lang]}#sutik` : s.links[key];
   const hasSocial = Boolean(s.social.x || s.social.instagram || s.social.youtube);
 
   // Üres link = még nincs mögötte oldal, ezért rejtve marad.
   const product = FOOTER_PRODUCT.map((l) => ({
     label: footer.links[l.key],
-    href: "href" in l ? l.href : s.links[l.setting],
+    href: "href" in l ? anchor(l.href) : s.links[l.setting],
   })).filter((l) => l.href);
   const company = FOOTER_COMPANY.map((key) => ({ label: footer.links[key], href: s.links[key] })).filter((l) => l.href);
   const columns = [
     { title: footer.productTitle, links: product },
     { title: footer.companyTitle, links: company },
   ].filter((col) => col.links.length > 0);
-  const legal = FOOTER_LEGAL.map((key) => ({ label: footer.legal[key], href: s.links[key] })).filter((l) => l.href);
+  const legal = FOOTER_LEGAL.map((key) => ({ label: footer.legal[key], href: legalHref(key) })).filter((l) => l.href);
 
   const contact = (
     <>
@@ -97,7 +102,7 @@ export default function Footer({ c }: { c: Content }) {
                 {contact}
                 <div className="social-icon-wraper">
                   {hasSocial && <Socials c={c} />}
-                  <LangBox c={c} className="hidden-mob" />
+                  <LangBox c={c} href={langHref} className="hidden-mob" />
                 </div>
               </div>
             </div>
@@ -111,7 +116,7 @@ export default function Footer({ c }: { c: Content }) {
                 <Socials c={c} />
               </div>
             )}
-            <LangBox c={c} className="hidden-mob" />
+            <LangBox c={c} href={langHref} className="hidden-mob" />
           </div>
         </div>
       </div>
@@ -145,7 +150,7 @@ export default function Footer({ c }: { c: Content }) {
                 </>
               )}
             </div>
-            <LangBox c={c} className="hidden-desktop" />
+            <LangBox c={c} href={langHref} className="hidden-desktop" />
           </div>
         </div>
       </div>

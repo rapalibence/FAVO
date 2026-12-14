@@ -75,6 +75,13 @@ A listák elemszáma ott rögzített, ahol képek vagy ikonok tartoznak hozzáju
 - A GTM-ben: a GA4 a Consent Mode-ot magától követi; a Meta Pixel (és minden nem Google-címke) kapjon „Additional consent: `ad_storage`” beállítást, vagy a `consent_update` eseményre, `consent_marketing = true` feltétellel induljon.
 - A zároló oldalon és a `/keystatic` alatt nincs mérés.
 
+### Adatvédelmi tájékoztató
+
+- Oldalak: `/adatvedelem` (magyar, ez az irányadó) és `/en/privacy` (angol fordítás). Szöveg: `content/privacy.ts`, megjelenítés: `components/PrivacyPage.tsx`.
+- Adatkezelő: AVEON INVEST Kft. (Cg. 07-09-028687). Az e-mail és a telefonszám a tartalomkezelő Beállításaiból jön.
+- A lábléc „Adatvédelem” és „Cookie-k” linkje, valamint a süti-sáv erre az oldalra mutat (a Beállításokban megadott külső link felülírja).
+- **Frissíteni kell**, ha új mérőeszköz, hírlevél-szolgáltató, űrlap vagy adatfeldolgozó kerül az oldalra.
+
 ### Jelszavas zár (`SITE_PASSWORD`)
 
 - Kód: `proxy.ts` (kapuőr), `app/(lock)/fejlesztes-alatt` (zároló oldal), `app/api/belepes` (jelszó-ellenőrzés), `lib/previewLock.ts`.

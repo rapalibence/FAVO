@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
 import { getContent } from "@/lib/content";
-import { LANG_PATH, LANGS, OG_LOCALE, type Lang } from "@/lib/i18n";
+import { LANG_PATH, LANGS, OG_LOCALE, PRIVACY_PATH, type Lang } from "@/lib/i18n";
 import { isIndexable, siteUrl } from "@/lib/siteUrl";
 import { gtmBootstrap, validGtmId } from "@/lib/consent";
 import CookieConsent from "@/components/CookieConsent";
@@ -94,7 +94,7 @@ export function SiteShell({ lang, children }: { lang: Lang; children: React.Reac
       </head>
       <body className="body">
         {children}
-        {gtmId && <CookieConsent lang={lang} email={settings.email} privacyHref={settings.links.privacy || settings.links.cookies} />}
+        {gtmId && <CookieConsent lang={lang} email={settings.email} privacyHref={settings.links.privacy || PRIVACY_PATH[lang]} />}
       </body>
     </html>
   );

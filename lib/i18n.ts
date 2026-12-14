@@ -12,3 +12,6 @@ export const OG_LOCALE: Record<Lang, string> = { hu: "hu_HU", en: "en_US" };
 
 /** A másik nyelv (a nyelvváltóhoz). */
 export const otherLang = (lang: Lang): Lang => (lang === "hu" ? "en" : "hu");
+
+/** Az adatvédelmi tájékoztató útvonala nyelvenként. */
+export const PRIVACY_PATH: Record<Lang, string> = { hu: "/adatvedelem", en: "/en/privacy" };
