@@ -66,6 +66,15 @@ A listák elemszáma ott rögzített, ahol képek vagy ikonok tartoznak hozzáju
 | `KEYSTATIC_*`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | A tartalomkezelő éles GitHub-belépése (lásd fent). |
 | `SITE_PASSWORD` | **Jelszavas „Fejlesztés alatt” zár.** Ha be van állítva, minden oldalon a zároló oldal jelenik meg, amíg a látogató meg nem adja ezt a jelszót. A belépés 30 napig él; jelszócsere után mindenkinek újra be kell lépnie. Törlés + redeploy = az oldal újra nyilvános. |
 
+### Mérés: Google Tag Manager + süti-sáv
+
+- A GTM-azonosító a tartalomkezelő **Beállítások** lapján van (`gtmId`, most `GTM-TMJSCFNQ`). Üresen hagyva nincs mérés és nincs süti-sáv.
+- **Consent Mode v2:** a `<head>` legelején minden mérés és hirdetési süti alapból tiltva (`lib/consent.ts`), a GTM csak ezután töltődik be. A visszatérő látogató korábbi döntése azonnal érvényesül.
+- **Süti-sáv:** `components/CookieConsent.tsx` (vanilla-cookieconsent v3), magyarul és angolul, egyenrangú „Elfogadom mind” / „Elutasítom” gombbal. A lábléc „Süti-beállítások” gombja újranyitja.
+- Kategóriák → Google-jelek: **Statisztika** = `analytics_storage`, **Marketing** = `ad_storage`, `ad_user_data`, `ad_personalization`. Minden döntésnél `consent_update` dataLayer-esemény megy (`consent_analytics`, `consent_marketing` változókkal) – erre lehet a Meta Pixelt triggerelni a GTM-ben.
+- A GTM-ben: a GA4 a Consent Mode-ot magától követi; a Meta Pixel (és minden nem Google-címke) kapjon „Additional consent: `ad_storage`” beállítást, vagy a `consent_update` eseményre, `consent_marketing = true` feltétellel induljon.
+- A zároló oldalon és a `/keystatic` alatt nincs mérés.
+
 ### Jelszavas zár (`SITE_PASSWORD`)
 
 - Kód: `proxy.ts` (kapuőr), `app/(lock)/fejlesztes-alatt` (zároló oldal), `app/api/belepes` (jelszó-ellenőrzés), `lib/previewLock.ts`.

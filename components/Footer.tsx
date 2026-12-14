@@ -3,6 +3,8 @@ import type { Content } from "@/lib/content";
 import { LANG_PATH, otherLang } from "@/lib/i18n";
 import { FOOTER_COMPANY, FOOTER_LEGAL, FOOTER_PRODUCT } from "@/lib/structure";
 import { UI } from "@/lib/ui";
+import { CONSENT_TEXT, validGtmId } from "@/lib/consent";
+import { CookieSettingsButton } from "@/components/CookieConsent";
 
 function Socials({ c }: { c: Content }) {
   const ui = UI[c.lang];
@@ -132,6 +134,16 @@ export default function Footer({ c }: { c: Content }) {
                   </a>
                 </Fragment>
               ))}
+              {validGtmId(s.gtmId) && (
+                <>
+                  {legal.length > 0 && (
+                    <div className="text-rotate" aria-hidden="true">
+                      |
+                    </div>
+                  )}
+                  <CookieSettingsButton label={CONSENT_TEXT[c.lang].footerLink} />
+                </>
+              )}
             </div>
             <LangBox c={c} className="hidden-desktop" />
           </div>

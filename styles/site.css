@@ -1210,3 +1210,84 @@ a.lang {
     margin-bottom: 0;
   }
 }
+
+/* ---------- Süti-sáv (vanilla-cookieconsent) FAVO-színekben ---------- */
+#cc-main {
+  --cc-font-family: var(--font-figtree), "Figtree", system-ui, sans-serif;
+  --cc-modal-border-radius: 20px;
+  --cc-btn-border-radius: 999px;
+  --cc-modal-margin: 16px;
+  --cc-bg: #fff;
+  --cc-primary-color: #0e0e0f;
+  --cc-secondary-color: #37393a;
+  --cc-link-color: #0a6a99;
+  --cc-btn-primary-bg: #0a78ad;
+  --cc-btn-primary-color: #fff;
+  --cc-btn-primary-border-color: #0a78ad;
+  --cc-btn-primary-hover-bg: #0071bc;
+  --cc-btn-primary-hover-color: #fff;
+  --cc-btn-primary-hover-border-color: #0071bc;
+  --cc-btn-secondary-bg: #e6f5fc;
+  --cc-btn-secondary-color: #0a6a99;
+  --cc-btn-secondary-border-color: #e6f5fc;
+  --cc-btn-secondary-hover-bg: #d5eef6;
+  --cc-btn-secondary-hover-color: #0a6a99;
+  --cc-btn-secondary-hover-border-color: #d5eef6;
+  --cc-separator-border-color: #e4ebf3;
+  --cc-toggle-on-bg: #0a78ad;
+  --cc-toggle-off-bg: #9aa7b4;
+  --cc-toggle-readonly-bg: #d9dfea;
+  --cc-toggle-on-knob-bg: #fff;
+  --cc-toggle-off-knob-bg: #fff;
+  --cc-toggle-readonly-knob-bg: #fff;
+  --cc-cookie-category-block-bg: #f8f8ff;
+  --cc-cookie-category-block-border: #e4ebf3;
+  --cc-cookie-category-block-hover-bg: #eef3fb;
+  --cc-cookie-category-block-hover-border: #d9dfea;
+  --cc-overlay-bg: rgba(14, 14, 15, 0.55);
+  --cc-footer-bg: #f8f8ff;
+  --cc-footer-color: #37393a;
+  --cc-footer-border-color: #e4ebf3;
+}
+
+#cc-main .cm {
+  border: 1px solid rgba(27, 181, 234, 0.35);
+  box-shadow: 0 24px 56px -28px rgba(14, 150, 213, 0.45);
+}
+
+#cc-main .cm__title {
+  font-weight: 800;
+}
+
+#cc-main .cm__btn,
+#cc-main .pm__btn {
+  font-weight: 700;
+}
+
+/* Lábléc: „Süti-beállítások” gomb linknek álcázva */
+.cc-settings-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #000;
+  cursor: pointer;
+}
+
+.cc-settings-link:hover {
+  color: var(--mid-blue);
+}
+
+.cc-settings-link:focus-visible {
+  outline: 2px solid var(--mid-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* A beállítás-panel blokkjai ne kapszula-, hanem kártyaformájúak legyenek */
+#cc-main .pm__section,
+#cc-main .pm__section--toggle,
+#cc-main .pm__section-toggles,
+#cc-main .pm__section--toggle .pm__section-title {
+  border-radius: 16px;
+}

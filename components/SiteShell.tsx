@@ -3,6 +3,9 @@ import { Figtree } from "next/font/google";
 import { getContent } from "@/lib/content";
 import { LANG_PATH, LANGS, OG_LOCALE, type Lang } from "@/lib/i18n";
 import { isIndexable, siteUrl } from "@/lib/siteUrl";
+import { gtmBootstrap, validGtmId } from "@/lib/consent";
+import CookieConsent from "@/components/CookieConsent";
+import "vanilla-cookieconsent/dist/cookieconsent.css";
 import "@/styles/webflow.css";
 import "@/styles/embeds.css";
 import "@/styles/site.css";
@@ -74,9 +77,12 @@ export function SiteShell({ lang, children }: { lang: Lang; children: React.Reac
     telephone: settings.phone,
     slogan: copy.hero.title,
   };
+  const gtmId = validGtmId(settings.gtmId);
   return (
     <html lang={lang} className={figtree.variable} suppressHydrationWarning>
       <head>
+        {/* Google Tag Manager + Consent Mode v2: hozzájárulásig minden mérés tiltva. */}
+        {gtmId && <script dangerouslySetInnerHTML={{ __html: gtmBootstrap(gtmId) }} />}
         {/* A beúszó animációk kezdőállapota csak JS mellett aktív (Webflow w-mod-js megfelelője). */}
         <script
           dangerouslySetInnerHTML={{
@@ -86,7 +92,10 @@ export function SiteShell({ lang, children }: { lang: Lang; children: React.Reac
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body className="body">{children}</body>
+      <body className="body">
+        {children}
+        {gtmId && <CookieConsent lang={lang} email={settings.email} privacyHref={settings.links.privacy || settings.links.cookies} />}
+      </body>
     </html>
   );
 }

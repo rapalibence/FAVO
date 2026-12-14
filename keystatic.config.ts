@@ -284,6 +284,11 @@ export default config({
           },
           { label: "Lábléc linkjei (üresen rejtve)" },
         ),
+        gtmId: fields.text({
+          label: "Google Tag Manager azonosító",
+          description: "GTM-XXXXXXX formátum. Üresen hagyva nincs mérés és nincs süti-sáv.",
+          validation: { pattern: { regex: /^(GTM-[A-Z0-9]{4,12})?$/, message: "GTM-XXXXXXX formátum, vagy üres." } },
+        }),
       },
     }),
   },

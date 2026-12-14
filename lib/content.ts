@@ -102,6 +102,7 @@ export type Settings = {
     terms: string;
     cookies: string;
   };
+  gtmId: string;
 };
 
 const COPY: Record<Lang, Copy> = { hu, en };
