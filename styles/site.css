@@ -1429,8 +1429,8 @@ a.lang {
 .legal-note {
   margin: 8px 0 16px;
   padding: 14px 16px;
-  border-left: 3px solid #1bb5ea;
-  border-radius: 0 12px 12px 0;
+  border: 1px solid #d5eef6;
+  border-radius: 12px;
   background: #f1f8fd;
   font-size: 15px;
   line-height: 1.6;
