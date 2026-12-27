@@ -803,7 +803,7 @@ h3:where(.as-h5) {
     animation: logoMarquee 30s linear infinite;
   }
 
-  .marquee-text {
+  html:not(.js) .marquee-text {
     position: static;
     transform: none !important;
   }
@@ -1614,5 +1614,48 @@ a.lang {
 @media (max-width: 420px) {
   .legal-back {
     display: none;
+  }
+}
+
+/* ---------- Témakártyák valódi körív mentén (2026-12-27) ----------
+   Az ArcMarquee minden képkockában a kártya ívmenti helyzetéből számolja a
+   pozíciót és az érintő szerinti dőlést. JS nélkül a régi szalag marad. */
+.js .marquee-horizontal.marquee-arc {
+  height: 181px; /* a JS a tényleges ívhez igazítja */
+  padding: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.js .marquee-arc .track-horizontal {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: none;
+}
+
+.js .marquee-arc .marquee-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.js .marquee-arc:not(.is-ready) .marquee-text {
+  visibility: hidden;
+}
+
+@media screen and (max-width: 991px) {
+  .js .marquee-horizontal.marquee-arc {
+    height: 118px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .js .marquee-horizontal.marquee-arc {
+    height: 107px;
   }
 }

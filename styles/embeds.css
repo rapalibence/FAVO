@@ -246,7 +246,7 @@
 
     object-fit: contain;
 
-    transform: none !important;
+    transform: none; /* JS nélkül a site.css html:not(.js) szabálya rögzíti */
   }
 
 

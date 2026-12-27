@@ -1,4 +1,5 @@
 import type { Content } from "@/lib/content";
+import ArcMarquee from "@/components/ArcMarquee";
 import { rv, type Breakpoint } from "@/lib/reveal";
 import { FEATURE_ICONS } from "@/lib/structure";
 import { UI } from "@/lib/ui";
@@ -19,20 +20,12 @@ export default function MarqueeAndFeatures({ c }: { c: Content }) {
   const { marqueeTopics, useCases, features, misc } = c.copy;
   const ui = UI[c.lang];
   const count = c.settings.registeredCount;
-  // A szalag kétszer tartalmazza a 10 kártyát, így a -50%-os eltolás varratmentes.
+  // A szalag kétszer tartalmazza a 10 kártyát: így az ív széles képernyőn is mindig tele van.
   const chips = [...marqueeTopics, ...marqueeTopics];
 
   return (
     <section className="section-marquee" aria-label={ui.marqueeSection}>
-      <div className="marquee-horizontal" aria-hidden="true">
-        <div className="track-horizontal">
-          {chips.map((topic, i) => (
-            <div key={i} className="marquee-text marquee-chip">
-              <span>{topic}</span>
-            </div>
-          ))}
-        </div>
-      </div>
+      <ArcMarquee topics={chips} />
 
       <div className="text-wraper">
         {count ? (
