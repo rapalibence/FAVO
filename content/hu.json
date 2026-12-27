@@ -1,19 +1,19 @@
 {
   "meta": {
     "title": "FAVO – Mondd el a véleményed.",
-    "description": "A FAVO az első magyar szavazó- és véleményplatform. Szavazz, indíts kérdést, gyűjts pontokat – biztonságos térben, automatizált moderációval.",
+    "description": "A FAVO magyar szavazó- és véleményplatform, ahol minden fiók mögött egy valódi ember áll. Szavazz, kérdezz, és nézd meg, mit gondolnak mások.",
     "ogImageAlt": "FAVO – Mondd el a véleményed."
   },
   "hero": {
     "title": "Mondd el a véleményed.",
-    "lead": "A FAVO az első magyar szavazó- és véleményplatform, amit a Z és Alfa generációnak terveztünk. Szavazz, indíts kérdést, gyűjts pontokat – biztonságos térben, automatizált moderációval.",
+    "lead": "A FAVO magyar szavazó- és véleményplatform, ahol minden fiók mögött egy valódi ember áll. Szavazz, kérdezz, és nézd meg, mit gondolnak mások – botok és álprofilok nélkül.",
     "downloadLabel": "Töltsd le most",
     "comingSoonLabel": "Hamarosan iOS-re és Androidra",
     "howLabel": "Hogyan működik? →",
     "tags": [
-      "14+ korhatár",
+      "18+ korhatár",
+      "Valódi emberek",
       "Automatizált moderáció",
-      "GDPR-konform",
       "magyar fejlesztés"
     ]
   },
@@ -59,8 +59,8 @@
       "imageAlt": "Fiatal nő sárga ingben a telefonját nézi"
     },
     "points": {
-      "title": "Gyűjts pontot, váltsd be FAVO tokenre",
-      "text": "Minden aktivitás FAVO pontot ér, 100 pont = 1 FAVO token.",
+      "title": "Nézd meg, mit gondolnak mások",
+      "text": "Az eredményt azonnal látod, és összevetheted a véleményed a többiekével.",
       "imageAlt": "Örömében ökölbe szorított kézzel ünneplő férfi telefonnal"
     }
   },
@@ -75,16 +75,17 @@
         ]
       },
       {
-        "title": "Világszínvonalú automatizált moderáció",
+        "title": "Valódi emberek, automatizált moderáció",
         "tags": [
-          "semmi káros tartalom"
+          "botok nélkül",
+          "káros tartalom nélkül"
         ]
       },
       {
         "title": "Lokáció-alapú szavazások",
         "tags": [
-          "a te suliddal",
           "a te városodról",
+          "a te klubodban",
           "a te közösségedben"
         ]
       },
@@ -95,9 +96,9 @@
         ]
       },
       {
-        "title": "FAVO Token",
+        "title": "FAVO pontok",
         "tags": [
-          "a részvételed értéket teremt"
+          "a részvételed számít"
         ]
       }
     ]
@@ -117,12 +118,12 @@
       },
       {
         "title": "Csatlakozz csoportokhoz",
-        "text": "Iskola, haverok, érdeklődési kör – válaszd ki, ami fontos neked.",
+        "text": "Város, klub, haverok, érdeklődési kör – válaszd ki, ami fontos neked.",
         "alt": "Érdeklődési körök kiválasztása a FAVO appban"
       },
       {
-        "title": "Szavazz, indíts szavazást, kapj jutalmat",
-        "text": "Minden szavazat pontot ér. Szavazz minden nap, és építsd a sorozatod.",
+        "title": "Szavazz, kérdezz, lásd az eredményt",
+        "text": "Nézd meg élőben, mit gondolnak mások – közben pontokat gyűjtesz, és rangot lépsz.",
         "alt": "Szavazási képernyő a FAVO appban"
       }
     ]
@@ -130,7 +131,7 @@
   "ranks": {
     "title": "Szikrából Legenda.",
     "subtitle": "12 rang, a csúcson a FAVO One.",
-    "cta": "pontrendszer és tokenek →",
+    "cta": "hogyan működnek a pontok →",
     "families": [
       {
         "name": "Szikra",
@@ -158,21 +159,21 @@
     "title": "Mi mindent megteszünk, hogy a „FAVOverzum” a lehető legbiztonságosabb legyen",
     "items": [
       {
+        "title": "Egy fiók, egy valódi ember",
+        "text": "a FAVOID-igazolással botok és álprofilok nélkül"
+      },
+      {
+        "title": "Titkosított adatkezelés",
+        "text": "az adataidat és a szavazataidat titkosítva kezeljük"
+      },
+      {
         "title": "Automatizált moderáció 24/7",
-        "text": "minden tartalmat valós időben szűrünk"
-      },
-      {
-        "title": "Titkosított, elosztott szavazás",
-        "text": "adataid titkosítva, manipulálhatatlanul"
-      },
-      {
-        "title": "„Hálózatelmélet” alapú terjedés",
-        "text": "csak a lehető legjobb kérdések jutnak el mindenkihez"
+        "text": "a káros tartalmakat valós időben szűrjük"
       }
     ]
   },
   "groups": {
-    "title": "Csoportok ismerősöknek, barátoknak és közösségek iskoláknak, városoknak",
+    "title": "Csoportok barátoknak, közösségek kluboknak és városoknak",
     "items": [
       {
         "alt": "Két barát egymást átölelve egy erdei úton",
@@ -182,9 +183,10 @@
         ]
       },
       {
-        "alt": "Téglaépületes iskola",
+        "alt": "Téglaépület kék ég alatt",
         "tags": [
-          "iskoláknak"
+          "kluboknak",
+          "egyesületeknek"
         ]
       },
       {
@@ -231,23 +233,27 @@
     "items": [
       {
         "q": "Mi az a FAVO?",
-        "a": "A FAVO az első magyar szavazó- és véleményplatform. Szavazhatsz bármiről, saját kérdést indíthatsz, és minden aktivitásért pontot gyűjtesz – biztonságos térben, automatizált moderációval."
+        "a": "A FAVO magyar szavazó- és véleményplatform, ahol minden fiók mögött egy valódi ember áll. Szavazhatsz bármiről, saját kérdést indíthatsz, és megnézheted, mit gondolnak mások – biztonságos térben, automatizált moderációval."
       },
       {
         "q": "Hogyan tudok regisztrálni?",
-        "a": "E-mail-címmel és telefonszámmal, nagyjából 30 másodperc alatt. Utána létrehozod az egyedi, KYC-alapú FAVOID-dat – ezt mindenki csak egyszer teheti meg, így egy fiók mögött egy valódi ember áll."
+        "a": "E-mail-címmel és telefonszámmal, nagyjából 30 másodperc alatt. Utána létrehozod az egyedi, igazolt FAVOID-dat – ezt mindenki csak egyszer teheti meg, így egy fiók mögött egy valódi ember áll."
       },
       {
-        "q": "Mire jók a FAVO pontok és a token?",
-        "a": "Minden aktivitás FAVO pontot ér: szavazás, kérdésindítás, ismerős meghívása. 100 pont = 1 FAVO token. A pontokkal a rangokban is előrébb lépsz, az első Szikrától egészen a FAVO One-ig."
+        "q": "Hány évesen használhatom a FAVO-t?",
+        "a": "A FAVO 18 év felettieknek szól."
+      },
+      {
+        "q": "Mire jók a FAVO pontok?",
+        "a": "Minden aktivitás FAVO pontot ér: szavazás, kérdésindítás, ismerős meghívása. A pontokkal a rangokban lépsz előre, az első Szikrától egészen a FAVO One-ig. A pontok további felhasználásáról az induláskor tájékoztatunk."
       },
       {
         "q": "Mennyire biztonságos a FAVO?",
-        "a": "Minden tartalmat valós időben, 24/7 szűr az automatizált moderáció. Az adataid titkosítva vannak, a szavazás pedig crypto- és elosztott technológiával manipulálhatatlan."
+        "a": "A tartalmakat valós időben, éjjel-nappal szűri az automatizált moderáció, az adataidat titkosítva kezeljük, és a FAVOID miatt minden fiók mögött egy valódi ember áll – botok és álprofilok nélkül."
       },
       {
         "q": "Milyen csoportokat hozhatok létre?",
-        "a": "Zárt csoportot ismerősöknek és barátoknak, valamint közösséget iskoláknak és városoknak. A kérdésedet a teljes FAVO-közösségnek, a városodnak vagy a saját csoportodnak is felteheted."
+        "a": "Zárt csoportot ismerősöknek és barátoknak, valamint közösséget kluboknak, egyesületeknek és városoknak. A kérdésedet a teljes FAVO-közösségnek, a városodnak vagy a saját csoportodnak is felteheted."
       },
       {
         "q": "Hol tudom letölteni?",
@@ -292,7 +298,7 @@
     "comingSoon": "Hamarosan",
     "heroWord": "Számít.",
     "registeredBefore": "Már ",
-    "registeredMiddle": " fiatal regisztrált a",
+    "registeredMiddle": " felhasználó regisztrált a",
     "registeredAfter": " bevezető fázisban",
     "waitlistNote": "Megnyílik a leveleződ, a címzett:",
     "contactTitle": "Kapcsolat",

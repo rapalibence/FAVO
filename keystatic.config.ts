@@ -154,7 +154,7 @@ const copySchema = {
       title: text("Szekció címe"),
       items: fields.array(
         fields.object({ alt: text("Kép leírása (alt)"), tags: textList("Címkék", "Címke", { min: 1, max: 3 }) }),
-        { label: "Képek (barátok, iskolák, városok)", itemLabel: (props) => props.fields.alt.value || "Kép", validation: { length: fixed(3) } },
+        { label: "Képek (barátok, klubok, városok)", itemLabel: (props) => props.fields.alt.value || "Kép", validation: { length: fixed(3) } },
       ),
       cta: text("Gomb felirata"),
       mailSubject: text("A gombbal induló e-mail tárgya"),
@@ -168,7 +168,7 @@ const copySchema = {
         fields.object({
           name: text("Név"),
           age: text("Kor, pl. (21)"),
-          place: text("Iskola / város"),
+          place: text("Település / közösség"),
           quote: long("Vélemény"),
         }),
         { label: "Vélemények", itemLabel: (props) => props.fields.name.value || "Vélemény", validation: { length: { min: 1, max: 12 } } },
